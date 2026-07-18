@@ -100,6 +100,9 @@ export function evaluateSize(
   const wSum = scored.reduce((acc, a) => acc + spec.bodyAxes[a.key].weight, 0);
   let score = 0;
   let penalty = 0;
+  // penalty 합산을 scored 축으로 한정한 것은 의도된 것: 현재 데이터는 target 없는 축이 length뿐이고
+  // 그들은 설계상 always ease=null이므로 이 한정은 동작에 영향 없다. 향후 target 없이도 ease가 있는
+  // 축이 추가되면 noneWearable 페널티가 누락되므로 그때 재검토하라.
   for (const a of scored) {
     const w = spec.bodyAxes[a.key].weight / (wSum || 1);
     score += w * Math.abs((a.ease as number) - (a.target as number));
