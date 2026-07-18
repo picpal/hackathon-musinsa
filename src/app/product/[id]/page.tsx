@@ -3,7 +3,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PersonalFitSection, { type FitAxis } from "@/components/product/PersonalFitSection";
 import SizeTable from "@/components/product/SizeTable";
-import SimilarSnaps from "@/components/product/SimilarSnaps";
+import SimilarUsersSection from "@/components/product/SimilarUsersSection";
 import ReviewList from "@/components/product/ReviewList";
 import {
   categories,
@@ -168,7 +168,20 @@ export default async function ProductPage({
 
         <div className="mt-16 max-w-[900px]">
           <SizeTable product={product} points={spec.measurementPoints} />
-          <SimilarSnaps snaps={productSnaps.slice(0, 5)} usersById={usersById} />
+          <SimilarUsersSection
+            productId={product.productId}
+            fallback={productSnaps.slice(0, 5).map((s) => {
+              const u = usersById[s.userId];
+              return {
+                snapId: s.snapId,
+                image: imageUrl(s.images[0]),
+                size: s.size,
+                height: u?.height ?? null,
+                weight: u?.weight ?? null,
+                comment: s.comment,
+              };
+            })}
+          />
           <ReviewList
             reviews={productReviews.slice(0, 3)}
             usersById={usersById}
