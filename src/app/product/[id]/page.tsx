@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import PersonalFitSection, { type FitAxis } from "@/components/product/PersonalFitSection";
+import PersonalFitSection from "@/components/product/PersonalFitSection";
 import SizeTable from "@/components/product/SizeTable";
 import SimilarUsersSection from "@/components/product/SimilarUsersSection";
 import ReviewList from "@/components/product/ReviewList";
@@ -33,24 +33,6 @@ export default async function ProductPage({
   const productReviews = reviewsFor(product.productId);
   const productSnaps = snapsFor(product.productId);
   const usersById = Object.fromEntries(users.map((u) => [u.userId, u]));
-
-  /**
-   * 비교 축은 카테고리가 정한다 — 데님에서 어깨·가슴을 비교하지 않는다.
-   * 축 목록은 mock/categories.json이 단일 진실. 코드에 상수를 복제하지 않는다.
-   *
-   * 두 번 거른다:
-   *  1. 상품이 선언한 측정 포인트와 겹치는 축만
-   *  2. 낌↔여유로 말할 수 있는 축만 — `compare`가 width/circumference인 것.
-   *     총장·인심은 길이라 "낌"이라는 말이 성립하지 않는다. 사이즈 표에만 남긴다.
-   */
-  const declared = new Set(Object.keys(product.measurements[product.sizes[0]] ?? {}));
-  const EASE_COMPARES = new Set(["width", "circumference"]);
-  const axes: FitAxis[] = Object.entries(spec.bodyAxes)
-    .filter(([key, axis]) => declared.has(key) && EASE_COMPARES.has(axis.compare))
-    .map(([key]) => ({
-      key,
-      label: spec.measurementPoints.find((p) => p.key === key)?.label ?? key,
-    }));
 
   const { price } = product;
   const discounted = price.sale < price.normal;
@@ -133,7 +115,7 @@ export default async function ProductPage({
               </div>
 
               {/* PRD §7.4 — 사이즈 선택과 핏 피드백이 붙어 있어야 데모가 성립한다. */}
-              <PersonalFitSection sizes={product.sizes} axes={axes} />
+              <PersonalFitSection productId={product.productId} sizes={product.sizes} />
 
               <div className="mt-5 flex items-stretch gap-2">
                 <button

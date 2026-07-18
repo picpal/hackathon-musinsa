@@ -1,48 +1,118 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { loadProfile } from "@/lib/profile";
 import type { FitProfile } from "@/lib/types";
+import type { AxisResult, SizeResult } from "@/lib/engine";
 
-export type FitAxis = { key: string; label: string };
+type BadgeData = {
+  mode: "badge";
+  recommended: string;
+  noneWearable: boolean;
+  sizes: SizeResult[];
+};
+
+const VERDICT_TEXT: Record<AxisResult["verdict"], string> = {
+  small: "작아요",
+  slim: "슬림하게",
+  fit: "딱 맞아요",
+  loose: "여유 있어요",
+  big: "커요",
+  missing: "측정값 없음",
+};
+
+function bodyOf(p: FitProfile) {
+  return { shoulder: p.shoulder, chest: p.chest, waist: p.waist, hip: p.hip, thigh: p.thigh };
+}
 
 /**
  * PRD §7.4 — 추천 배지 → 부위별 예상 핏 → AI 설명.
- *
- * ⚠️ 지금은 껍데기다. 핏 수치·추천 사이즈·AI 설명 전부 하드코딩된 가짜값이고
- * 사이즈를 바꿔도 갱신되지 않는다. 엔진(`/api/fit-recommend`)은 아직 없다.
- *
- * 붙일 때의 계약 — CLAUDE.md §API 계약:
- *   - 진입 시 전 사이즈를 규칙 계산으로 스캔해 추천 배지 1개 선정 (LLM 없음)
- *   - 사이즈 클릭마다 선택된 사이즈만 재계산 + Claude 설명, 디바운스 300ms
+ * 배지 모드 1회로 전 사이즈 rule을 캐시한다 → 사이즈 클릭 시 막대는 즉시,
+ * LLM 문장만 디바운스 300ms + 시퀀스 토큰(늦게 온 이전 응답은 버린다) — PRD §8.1.
  */
 export default function PersonalFitSection({
+  productId,
   sizes,
-  axes,
 }: {
+  productId: number;
   sizes: string[];
-  axes: FitAxis[];
 }) {
   const [profile, setProfile] = useState<FitProfile | null>(null);
   const [ready, setReady] = useState(false);
+  const [badge, setBadge] = useState<BadgeData | null>(null);
+  const [badgeFailed, setBadgeFailed] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
+  const [aiText, setAiText] = useState<string | null>(null);
+  const [aiState, setAiState] = useState<"idle" | "loading" | "done" | "failed">("idle");
+  const seqRef = useRef(0);
 
   useEffect(() => {
     setProfile(loadProfile());
     setReady(true);
   }, []);
 
-  // 가짜 추천 사이즈: 가운데 사이즈를 집는다. 엔진 붙으면 전 사이즈 스캔 결과로 대체.
-  const recommended = sizes[Math.floor(sizes.length / 2)];
-  const size = selected ?? recommended;
+  // 진입 시 1회 — 배지 모드 (전 사이즈 rule, LLM 없음)
+  useEffect(() => {
+    if (!profile) return;
+    fetch("/api/fit-recommend", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ productId, body: bodyOf(profile), preference: profile.preference }),
+    })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then(setBadge)
+      .catch(() => setBadgeFailed(true));
+  }, [profile, productId]);
 
-  // 아래 막대에 실제로 그려지는 가짜값들. 배지 문구가 막대와 어긋나지 않게 여기서 센다.
-  const shown = axes.map((_, i) => STUB_FITS[i % STUB_FITS.length]);
-  const inRange = shown.filter((s) => s.tone !== "tight").length;
+  const size = selected ?? badge?.recommended ?? null;
+
+  // 사이즈 확정·변경마다 — 설명 모드 (LLM 문장만 갱신하면 된다. 막대는 배지 캐시로 즉시)
+  useEffect(() => {
+    if (!profile || !size) return;
+    const seq = ++seqRef.current;
+    setAiState("loading");
+    const timer = setTimeout(() => {
+      fetch("/api/fit-recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          productId,
+          size,
+          body: bodyOf(profile),
+          preference: profile.preference,
+        }),
+      })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .then((data) => {
+          if (seqRef.current !== seq) return; // 최신 요청의 응답만 반영
+          if (data.aiText) {
+            setAiText(data.aiText);
+            setAiState("done");
+          } else {
+            setAiState("failed"); // LLM 실패 → rule 판정만. 문장을 지어내지 않는다.
+          }
+        })
+        .catch(() => {
+          if (seqRef.current === seq) setAiState("failed");
+        });
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [profile, size, productId]);
 
   if (!ready) return <div className="mt-5 h-[300px] rounded-[4px] bg-ms-gray-100" />;
   if (!profile) return <NoProfile />;
+  if (badgeFailed)
+    return (
+      <section className="mt-5 rounded-[4px] border border-ms-line p-4 text-[13px] text-ms-gray-500">
+        핏 정보를 불러오지 못했어요. 새로고침해 주세요.
+      </section>
+    );
+  if (!badge) return <div className="mt-5 h-[300px] animate-pulse rounded-[4px] bg-ms-gray-100" />;
+
+  const current = badge.sizes.find((r) => r.size === size);
+  const eased = current?.axes.filter((a) => a.ease !== null) ?? [];
+  const inRange = eased.filter((a) => a.verdict !== "small" && a.verdict !== "big").length;
 
   return (
     <section className="mt-5 rounded-[4px] border border-ms-line p-4">
@@ -53,16 +123,17 @@ export default function PersonalFitSection({
             PERSONAL FIT
           </span>
         </h2>
-        <StubBadge />
       </div>
 
       <div className="mt-3 flex items-center gap-2 rounded-lg bg-ms-gray-100 px-3 py-3">
         <span className="text-[11px] text-ms-gray-700">추천 사이즈</span>
         <span className="rounded-[4px] bg-ms-black px-2 py-[3px] text-[13px] font-bold text-white">
-          {recommended}
+          {badge.recommended}
         </span>
         <span className="text-[11px] text-ms-gray-500">
-          {axes.length}곳 중 {inRange}곳이 여유 범위에 들어와요
+          {badge.noneWearable
+            ? "맞는 사이즈가 없을 수 있어요"
+            : `${eased.length}곳 중 ${inRange}곳이 여유 범위에 들어와요`}
         </span>
       </div>
 
@@ -86,9 +157,7 @@ export default function PersonalFitSection({
       </div>
 
       <div className="mt-5 flex flex-col gap-[14px]">
-        {axes.map((axis, i) => (
-          <FitBar key={axis.key} label={axis.label} stub={shown[i]} />
-        ))}
+        {current?.axes.map((axis) => <FitBar key={axis.key} axis={axis} />)}
       </div>
 
       <div className="mt-5 rounded-lg bg-ms-gray-100 p-3">
@@ -98,49 +167,58 @@ export default function PersonalFitSection({
           </span>
           <span className="text-[11px] font-bold text-ms-gray-700">이렇게 입혀져요</span>
         </div>
-        <p className="mt-2 text-[13px] leading-[1.6] text-ms-gray-500">
-          Claude 자연어 설명이 들어갈 자리입니다. 아직 연결되지 않았습니다.
+        <p className="mt-2 text-[13px] leading-[1.6] text-ms-gray-700">
+          {aiState === "loading" && "핏 설명을 만드는 중…"}
+          {aiState === "done" && aiText}
+          {aiState === "failed" && (
+            <span className="text-ms-gray-500">
+              설명을 불러오지 못했어요. 위 수치 판정을 참고해 주세요.
+            </span>
+          )}
         </p>
       </div>
     </section>
   );
 }
 
-/** 가짜 핏 값. 엔진 붙으면 (상품 실측 환산 − 내 치수)로 대체된다. */
-const STUB_FITS = [
-  { verdict: "약간 여유", tone: "loose" as const, ease: "+3.2cm", pos: 68 },
-  { verdict: "잘 맞음", tone: "good" as const, ease: "+1.1cm", pos: 50 },
-  { verdict: "여유", tone: "loose" as const, ease: "+5.4cm", pos: 78 },
-  { verdict: "약간 낌", tone: "tight" as const, ease: "−0.8cm", pos: 26 },
-];
+function FitBar({ axis }: { axis: AxisResult }) {
+  if (axis.ease === null) {
+    // 값 없는 축은 추정치로 채우지 않는다 — "측정값 없음"으로만 표시 (PRD §8.1)
+    return (
+      <div className="opacity-60">
+        <div className="flex items-baseline justify-between">
+          <span className="text-[13px] font-bold">{axis.label}</span>
+          <span className="text-[12px] text-ms-gray-500">측정값 없음</span>
+        </div>
+      </div>
+    );
+  }
 
-function FitBar({
-  label,
-  stub,
-}: {
-  label: string;
-  stub: (typeof STUB_FITS)[number];
-}) {
+  const pos = Math.min(95, Math.max(5, ((axis.ease - axis.min) / (axis.max - axis.min || 1)) * 100));
   const color =
-    stub.tone === "tight"
+    axis.verdict === "small"
       ? "bg-fit-tight"
-      : stub.tone === "good"
-        ? "bg-fit-good"
-        : "bg-fit-loose";
+      : axis.verdict === "loose" || axis.verdict === "big"
+        ? "bg-fit-loose"
+        : "bg-fit-good";
+  const sign = axis.ease >= 0 ? "+" : "−";
 
   return (
     <div>
       <div className="flex items-baseline justify-between">
-        <span className="text-[13px] font-bold">{label}</span>
+        <span className="text-[13px] font-bold">{axis.label}</span>
         <span className="flex items-baseline gap-[6px]">
-          <span className="text-[11px] text-ms-gray-500">{stub.ease}</span>
-          <span className="text-[12px] font-bold">{stub.verdict}</span>
+          <span className="text-[11px] text-ms-gray-500">
+            {sign}
+            {Math.abs(axis.ease).toFixed(1)}cm
+          </span>
+          <span className="text-[12px] font-bold">{VERDICT_TEXT[axis.verdict]}</span>
         </span>
       </div>
       <div className="relative mt-[6px] h-[5px] rounded-full bg-ms-gray-100">
         <div
           className={`absolute top-1/2 h-[11px] w-[11px] -translate-x-1/2 -translate-y-1/2 rounded-full ${color}`}
-          style={{ left: `${stub.pos}%` }}
+          style={{ left: `${pos}%` }}
         />
       </div>
       <div className="mt-[3px] flex justify-between text-[10px] text-ms-gray-300">
@@ -148,15 +226,6 @@ function FitBar({
         <span>여유</span>
       </div>
     </div>
-  );
-}
-
-/** 이 섹션이 아직 가짜라는 걸 화면에서 숨기지 않는다. */
-function StubBadge() {
-  return (
-    <span className="rounded-[3px] border border-dashed border-ms-gray-300 px-[5px] py-[2px] text-[9px] font-bold text-ms-gray-500">
-      UI 전용 · 엔진 미연결
-    </span>
   );
 }
 
