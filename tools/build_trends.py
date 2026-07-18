@@ -123,10 +123,18 @@ def main():
             continue
         if t.get("category") not in ("top", "bottom") or t.get("fit") not in FITS + [None] or t.get("length") not in LENGTHS + [None]:
             continue
+        # 카테고리별 fit 어휘 정규화 — categories.json fitPreferenceEase 키와 동일한 어휘로 강제.
+        # 상의 어휘엔 wide가 없고(넉넉함=overfit 버킷), 하의 어휘엔 overfit이 없다(=wide 버킷).
+        # LLM이 어휘 밖 라벨을 내면 같은 의미 버킷으로 접는다 — 새 사실 생성이 아니라 어휘 통일.
+        fit = t.get("fit")
+        if t["category"] == "top" and fit == "wide":
+            fit = "overfit"
+        elif t["category"] == "bottom" and fit == "overfit":
+            fit = "wide"
         trends.append({
             "trend_id": t["trend_id"], "name": t["name"], "category": t["category"],
             "attributes": {
-                "silhouette": {"fit": t.get("fit"), "length": t.get("length")},
+                "silhouette": {"fit": fit, "length": t.get("length")},
                 "material": {"texture": [], "visual_property": []},
             },
             "signals": {

@@ -40,6 +40,46 @@
     "synthetic": true
   },
   {
+    "content_id": "mock_05",
+    "source": "youtube",
+    "url": "mock://youtube/mock_05",
+    "title": "통 넓은 와이드 팬츠 하나로 하체 고민 끝",
+    "published_at": null,
+    "author_id": "ch_denimlab",
+    "original_text": "통 넓은 와이드 팬츠 하나로 하체 고민 끝",
+    "synthetic": true
+  },
+  {
+    "content_id": "mock_06",
+    "source": "blog",
+    "url": "mock://blog/mock_06",
+    "title": "바지는 무조건 넓게, 와이드 데님 입는 법",
+    "published_at": null,
+    "author_id": "blog_hyeon",
+    "original_text": "바지는 무조건 넓게, 와이드 데님 입는 법",
+    "synthetic": true
+  },
+  {
+    "content_id": "mock_07",
+    "source": "blog",
+    "url": "mock://blog/mock_07",
+    "title": "슬림한 바지 대신 통이 넉넉한 팬츠로 바꿨다",
+    "published_at": null,
+    "author_id": "blog_ootd_kim",
+    "original_text": "슬림한 바지 대신 통이 넉넉한 팬츠로 바꿨다",
+    "synthetic": true
+  },
+  {
+    "content_id": "mock_08",
+    "source": "news",
+    "url": "mock://news/mock_08",
+    "title": "폭 넓은 팬츠 실루엣, 검색어 상위권 진입",
+    "published_at": null,
+    "author_id": "press_styleweek",
+    "original_text": "폭 넓은 팬츠 실루엣, 검색어 상위권 진입",
+    "synthetic": true
+  },
+  {
     "content_id": "mock_09",
     "source": "youtube",
     "url": "mock://youtube/mock_09",

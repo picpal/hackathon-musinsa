@@ -1,11 +1,11 @@
 [
   {
-    "trend_id": "boxy_oversized_tops",
-    "name": "박시/오버핏 큰 실루엣 상의",
+    "trend_id": "top_overfit_boxy_tee",
+    "name": "오버핏/박시 티셔츠 실루엣",
     "category": "top",
     "attributes": {
       "silhouette": {
-        "fit": "wide",
+        "fit": "overfit",
         "length": null
       },
       "material": {
@@ -57,6 +57,69 @@
         "source": "news",
         "original_text": "박시 실루엣 상의, 올여름 스트리트 키워드로",
         "evidence_span": "박시 실루엣 상의, 올여름 스트리트 키워드로",
+        "synthetic": true
+      }
+    ],
+    "confidence": 0.8
+  },
+  {
+    "trend_id": "bottom_wide_pants",
+    "name": "와이드(통 넉넉) 팬츠 실루엣",
+    "category": "bottom",
+    "attributes": {
+      "silhouette": {
+        "fit": "wide",
+        "length": null
+      },
+      "material": {
+        "texture": [],
+        "visual_property": []
+      }
+    },
+    "signals": {
+      "content_count": 4,
+      "independent_authors": 4,
+      "source_count": 3
+    },
+    "evidence": [
+      {
+        "content_id": "mock_05",
+        "url": "mock://youtube/mock_05",
+        "published_at": null,
+        "author_id": "ch_denimlab",
+        "source": "youtube",
+        "original_text": "통 넓은 와이드 팬츠 하나로 하체 고민 끝",
+        "evidence_span": "통 넓은 와이드 팬츠 하나로 하체 고민 끝",
+        "synthetic": true
+      },
+      {
+        "content_id": "mock_06",
+        "url": "mock://blog/mock_06",
+        "published_at": null,
+        "author_id": "blog_hyeon",
+        "source": "blog",
+        "original_text": "바지는 무조건 넓게, 와이드 데님 입는 법",
+        "evidence_span": "바지는 무조건 넓게, 와이드 데님 입는 법",
+        "synthetic": true
+      },
+      {
+        "content_id": "mock_07",
+        "url": "mock://blog/mock_07",
+        "published_at": null,
+        "author_id": "blog_ootd_kim",
+        "source": "blog",
+        "original_text": "슬림한 바지 대신 통이 넉넉한 팬츠로 바꿨다",
+        "evidence_span": "슬림한 바지 대신 통이 넉넉한 팬츠로 바꿨다",
+        "synthetic": true
+      },
+      {
+        "content_id": "mock_08",
+        "url": "mock://news/mock_08",
+        "published_at": null,
+        "author_id": "press_styleweek",
+        "source": "news",
+        "original_text": "폭 넓은 팬츠 실루엣, 검색어 상위권 진입",
+        "evidence_span": "폭 넓은 팬츠 실루엣, 검색어 상위권 진입",
         "synthetic": true
       }
     ],
