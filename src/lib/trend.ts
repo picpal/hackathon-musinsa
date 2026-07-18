@@ -28,16 +28,16 @@ export interface Trend {
  * 상품 쪽 핏 신호. 핏 라벨은 §8.1 엔진 입력은 아니지만(판정 금지),
  * PRD §8.3이 명시한 트렌드 "표시 계층" 매칭 속성으로는 허용된다.
  * 라벨과 상품명 어디서 왔는지 matchedOn에 기록해 카드에 근거로 보여준다.
+ *
+ * `p.fitLabel.value`는 이미 영문 정규화된 값이다(mock/products.json 산출물 계약).
+ * `p.fitLabel.raw`가 원본 한글 라벨(있을 때만) — matchedOn 표시에 그걸 우선 쓴다.
  */
 const FIT_LABEL_MAP: Record<string, string> = {
-  "오버 사이즈": "overfit",
-  "오버사이즈": "overfit",
-  "오버핏": "overfit",
-  "루즈": "overfit",
-  "레귤러": "regular",
-  "정핏": "regular",
-  "슬림": "slim",
-  "와이드": "wide",
+  overfit: "overfit",
+  loose: "overfit", // 루즈는 overfit 버킷으로 정규화
+  slim: "slim",
+  regular: "regular",
+  wide: "wide",
 };
 
 const NAME_KEYWORDS: [string, string][] = [
@@ -52,7 +52,8 @@ function productFitSignals(p: Product): { value: string; on: string }[] {
   const signals: { value: string; on: string }[] = [];
   const label = p.fitLabel.value;
   if (label && FIT_LABEL_MAP[label]) {
-    signals.push({ value: FIT_LABEL_MAP[label], on: `핏 라벨 '${label}'` });
+    const display = p.fitLabel.raw ?? label;
+    signals.push({ value: FIT_LABEL_MAP[label], on: `핏 라벨 '${display}'` });
   }
   for (const [kw, value] of NAME_KEYWORDS) {
     if (p.name.includes(kw)) signals.push({ value, on: `상품명 '${kw}'` });
