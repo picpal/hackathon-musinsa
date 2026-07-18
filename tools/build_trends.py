@@ -105,7 +105,7 @@ def main():
     # --- 검증 2 + signals 집계 (코드가 센다 — LLM 수치 신뢰 안 함) ---
     trends = []
     for t in synth.get("trends", []):
-        ids = [i for i in t.get("content_ids", []) if any(v["content_id"] == i for v in valid)]
+        ids = list(dict.fromkeys([i for i in t.get("content_ids", []) if any(v["content_id"] == i for v in valid)]))
         evidence = []
         for cid in ids:
             src = by_id[cid]
@@ -114,13 +114,14 @@ def main():
                 "content_id": cid, "url": src["url"], "published_at": src.get("published_at"),
                 "author_id": src.get("author_id"), "source": src.get("source"),
                 "original_text": src["original_text"], "evidence_span": it["evidence_span"],
+                "synthetic": src.get("synthetic", True),
             })
         authors = {e["author_id"] for e in evidence if e["author_id"]}
         sources_kinds = {e["source"] for e in evidence if e["source"]}
         if len(evidence) < 2 or len(authors) < 2:
             print(f"SKIP {t.get('trend_id')}: 근거 부족 (insufficient_evidence)")
             continue
-        if t.get("category") not in ("top", "bottom") or t.get("fit") not in FITS + [None]:
+        if t.get("category") not in ("top", "bottom") or t.get("fit") not in FITS + [None] or t.get("length") not in LENGTHS + [None]:
             continue
         trends.append({
             "trend_id": t["trend_id"], "name": t["name"], "category": t["category"],
