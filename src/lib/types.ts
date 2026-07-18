@@ -94,6 +94,8 @@ export interface CategorySpec {
   label: string;
   measurementPoints: MeasurementPoint[];
   bodyAxes: Record<string, BodyAxis>;
+  /** 선호핏 키(slim/regular/overfit|wide) → 축별 목표 여유량. categories.json에 실재. */
+  fitPreferenceEase: Record<string, Record<string, number>>;
 }
 
 export interface Categories {
