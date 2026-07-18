@@ -1,0 +1,840 @@
+<title>퍼스널핏 상세 PRD — 무신사 해커톤 2026</title>
+<style>
+  :root{
+    --bg:#f2f2f0; --surface:#ffffff; --text:#1a1c1b; --muted:#6b6f6e;
+    --rule:#dedfdc; --rule-strong:#c4c7c3;
+    --accent:#0f5257; --accent-soft:#e4edec; --accent-line:#9fc4c0;
+    --danger:#8c2f1f; --danger-soft:#f6e9e6;
+    --code-bg:#f0f1ef;
+    --sans:"Apple SD Gothic Neo","Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#131514; --surface:#1a1d1c; --text:#e8eae8; --muted:#979c9a;
+      --rule:#2a2e2d; --rule-strong:#3d4241;
+      --accent:#6fbfb5; --accent-soft:#17302f; --accent-line:#2f5d58;
+      --danger:#e08472; --danger-soft:#2c1a17;
+      --code-bg:#202423;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#131514; --surface:#1a1d1c; --text:#e8eae8; --muted:#979c9a;
+    --rule:#2a2e2d; --rule-strong:#3d4241;
+    --accent:#6fbfb5; --accent-soft:#17302f; --accent-line:#2f5d58;
+    --danger:#e08472; --danger-soft:#2c1a17;
+    --code-bg:#202423;
+  }
+  :root[data-theme="light"]{
+    --bg:#f2f2f0; --surface:#ffffff; --text:#1a1c1b; --muted:#6b6f6e;
+    --rule:#dedfdc; --rule-strong:#c4c7c3;
+    --accent:#0f5257; --accent-soft:#e4edec; --accent-line:#9fc4c0;
+    --danger:#8c2f1f; --danger-soft:#f6e9e6;
+    --code-bg:#f0f1ef;
+  }
+
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:var(--sans); font-size:15.5px; line-height:1.75;
+    margin:0;
+  }
+  .wrap{
+    max-width:1180px; margin:0 auto; padding:0 24px 96px;
+    display:grid; grid-template-columns:216px minmax(0,1fr); gap:56px;
+    align-items:start;
+  }
+
+  /* ── masthead ─────────────────────────────── */
+  .masthead{ grid-column:1/-1; padding:60px 0 34px; border-bottom:2px solid var(--text); }
+  .kicker{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 18px;
+    display:flex; flex-wrap:wrap; gap:8px 18px;
+  }
+  .masthead h1{
+    font-size:clamp(34px,5.4vw,58px); font-weight:800; letter-spacing:-.03em;
+    line-height:1.08; margin:0; text-wrap:balance;
+  }
+  .masthead h1 .en{ font-family:var(--mono); font-weight:600; letter-spacing:-.02em; color:var(--muted); font-size:.5em; display:block; margin-top:12px; }
+  .masthead .lede{ margin:20px 0 0; max-width:64ch; color:var(--muted); font-size:16px; }
+  .meta{
+    margin-top:26px; display:flex; flex-wrap:wrap; gap:10px 28px;
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+    font-variant-numeric:tabular-nums;
+  }
+  .meta b{ color:var(--text); font-weight:600; }
+
+  /* ── toc rail ─────────────────────────────── */
+  nav.toc{ position:sticky; top:28px; padding-top:40px; }
+  nav.toc .lbl{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--muted); margin:0 0 14px;
+    padding-bottom:10px; border-bottom:1px solid var(--rule);
+  }
+  nav.toc ol{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px; }
+  nav.toc a{
+    display:grid; grid-template-columns:26px 1fr; gap:8px;
+    padding:5px 0; text-decoration:none; color:var(--muted);
+    font-size:13px; line-height:1.45; border-radius:2px;
+  }
+  nav.toc a .n{ font-family:var(--mono); font-size:11px; font-variant-numeric:tabular-nums; color:var(--accent-line); }
+  nav.toc a:hover{ color:var(--accent); }
+  nav.toc a:hover .n{ color:var(--accent); }
+
+  /* ── sections ─────────────────────────────── */
+  main{ padding-top:40px; min-width:0; }
+  section{ padding:34px 0; border-top:1px solid var(--rule); }
+  section:first-child{ border-top:0; padding-top:4px; }
+  .shead{ display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:baseline; margin-bottom:6px; }
+  .snum{
+    font-family:var(--mono); font-size:12px; font-weight:600;
+    color:var(--accent); font-variant-numeric:tabular-nums;
+    padding-top:6px;
+  }
+  section > .shead h2{
+    font-size:clamp(21px,2.6vw,27px); font-weight:800; letter-spacing:-.02em;
+    line-height:1.3; margin:0; text-wrap:balance;
+  }
+  /* ruler tick rail — measurement motif */
+  .ticks{
+    grid-column:1/-1; height:7px; margin:12px 0 20px;
+    background:repeating-linear-gradient(to right,var(--rule-strong) 0 1px,transparent 1px 9px);
+    -webkit-mask-image:linear-gradient(to right,#000 0,#000 42%,transparent 100%);
+    mask-image:linear-gradient(to right,#000 0,#000 42%,transparent 100%);
+  }
+  h3{ font-size:16.5px; font-weight:800; letter-spacing:-.01em; margin:32px 0 10px; text-wrap:balance; }
+  h4{ font-size:14px; font-weight:700; margin:24px 0 8px; color:var(--muted); }
+  p{ margin:0 0 14px; max-width:68ch; }
+  ul,ol{ margin:0 0 14px; padding-left:20px; max-width:68ch; }
+  li{ margin:5px 0; }
+  li::marker{ color:var(--accent-line); }
+  strong{ font-weight:700; }
+  em{ font-style:normal; color:var(--muted); }
+  a{ color:var(--accent); }
+  hr{ border:0; border-top:1px solid var(--rule); margin:28px 0; }
+
+  code{
+    font-family:var(--mono); font-size:.85em; background:var(--code-bg);
+    border:1px solid var(--rule); padding:1px 5px; border-radius:3px;
+  }
+  pre{
+    font-family:var(--mono); font-size:12.5px; line-height:1.65;
+    background:var(--surface); border:1px solid var(--rule); border-left:2px solid var(--accent-line);
+    padding:16px 18px; overflow-x:auto; margin:0 0 18px;
+  }
+  pre code{ background:none; border:0; padding:0; font-size:inherit; }
+
+  /* ── tables ───────────────────────────────── */
+  .tw{ overflow-x:auto; margin:0 0 20px; border:1px solid var(--rule); background:var(--surface); }
+  table{ width:100%; min-width:520px; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums; }
+  thead th{
+    text-align:left; font-family:var(--mono); font-size:10.5px; font-weight:600;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+    padding:11px 16px; border-bottom:1px solid var(--rule-strong); white-space:nowrap;
+    background:var(--bg);
+  }
+  td{ vertical-align:top; padding:11px 16px; border-bottom:1px solid var(--rule); line-height:1.6; }
+  tbody tr:last-child td{ border-bottom:0; }
+  td:first-child{ font-weight:600; }
+  table.num td:not(:first-child){ font-family:var(--mono); font-size:12.5px; }
+
+  /* ── callouts ─────────────────────────────── */
+  .note,.warn,.key{
+    border:1px solid var(--rule); border-left:3px solid var(--accent-line);
+    background:var(--surface); padding:16px 20px; margin:0 0 20px;
+  }
+  .note > :last-child,.warn > :last-child,.key > :last-child{ margin-bottom:0; }
+  .note .tag,.warn .tag,.key .tag{
+    display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin-bottom:8px; font-weight:600;
+  }
+  .warn{ border-left-color:var(--danger); background:var(--danger-soft); }
+  .warn .tag{ color:var(--danger); }
+  .key{ border-left-color:var(--accent); background:var(--accent-soft); }
+
+  .verdict{ display:flex; gap:10px; align-items:flex-start; margin:8px 0; max-width:68ch; }
+  .verdict .m{ font-family:var(--mono); font-weight:700; flex:0 0 auto; }
+  .verdict.yes .m{ color:var(--accent); }
+  .verdict.no .m{ color:var(--danger); }
+
+  .pill{
+    display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:600;
+    letter-spacing:.08em; text-transform:uppercase; padding:2px 7px;
+    border:1px solid currentColor; border-radius:2px; vertical-align:1px;
+  }
+  .pill.real{ color:var(--accent); }
+  .pill.syn{ color:var(--danger); }
+
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+
+  @media (max-width:900px){
+    .wrap{ grid-template-columns:1fr; gap:0; padding:0 20px 72px; }
+    nav.toc{ position:static; padding-top:28px; }
+    nav.toc ol{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:0 16px; }
+    main{ padding-top:20px; }
+    .masthead{ padding-top:44px; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="kicker"><span>Musinsa Hackathon 2026</span><span>·</span><span>Product Requirements</span><span>·</span><span>v1.0</span></p>
+    <h1>퍼스널핏 상세 PRD<span class="en">PERSONAL FIT — DETAILED PRD</span></h1>
+    <p class="lede">키·몸무게가 같아도 체형은 같지 않다. 실제 신체 치수와 선호 핏을 상품 실측에 연결해, 사이즈 레터 하나가 아니라 <strong>부위별 예상 핏 + 유사 체형의 실착 후기</strong>를 제공한다.</p>
+    <div class="meta">
+      <span>작성 <b>2026-07-17</b></span>
+      <span>본선 <b>2026-07-18 · 개인전 3시간</b></span>
+      <span>근거 <b>상품 7 · 리뷰 657 · 유저 424</b></span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <p class="lbl">Contents</p>
+    <ol>
+      <li><a href="#s1"><span class="n">01</span><span>개요</span></a></li>
+      <li><a href="#s2"><span class="n">02</span><span>문제 정의</span></a></li>
+      <li><a href="#s3"><span class="n">03</span><span>근거 — 실데이터</span></a></li>
+      <li><a href="#s4"><span class="n">04</span><span>가설</span></a></li>
+      <li><a href="#s5"><span class="n">05</span><span>목표 &amp; 지표</span></a></li>
+      <li><a href="#s6"><span class="n">06</span><span>유저 시나리오</span></a></li>
+      <li><a href="#s7"><span class="n">07</span><span>페이지 명세</span></a></li>
+      <li><a href="#s8"><span class="n">08</span><span>핵심 기능</span></a></li>
+      <li><a href="#s9"><span class="n">09</span><span>데이터</span></a></li>
+      <li><a href="#s10"><span class="n">10</span><span>아키텍처</span></a></li>
+      <li><a href="#s11"><span class="n">11</span><span>스코프</span></a></li>
+      <li><a href="#s12"><span class="n">12</span><span>비즈니스 가치</span></a></li>
+      <li><a href="#s13"><span class="n">13</span><span>캠페인 / GTM</span></a></li>
+      <li><a href="#s14"><span class="n">14</span><span>예상 반론</span></a></li>
+      <li><a href="#s15"><span class="n">15</span><span>확장 경로</span></a></li>
+      <li><a href="#s16"><span class="n">16</span><span>리스크 &amp; 한계</span></a></li>
+      <li><a href="#sa"><span class="n">A</span><span>결정 로그</span></a></li>
+      <li><a href="#sb"><span class="n">B</span><span>수집 스킬</span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <div class="note">
+      <span class="tag">출처 원칙</span>
+      <p>이 문서의 모든 주장은 ① 브레인스토밍 프롬프트 로그(<code>logs/</code>) ② PRD 모노덱 아티펙트 ③ 실 API 조사·mock 검증(<code>mock/schema.md</code>) 중 하나로 추적된다. <strong>세 소스에 없는 수치·기능은 넣지 않는다.</strong></p>
+    </div>
+
+    <!-- 1 -->
+    <section id="s1">
+      <div class="shead"><span class="snum">01</span><h2>개요</h2><div class="ticks"></div></div>
+      <h3>한 줄 정의</h3>
+      <p>사용자의 <strong>실제 신체 치수(어깨·가슴·허리·엉덩이)와 선호 핏</strong>을 상품 실측에 연결해, 사이즈 레터 하나가 아니라 <strong>부위별 예상 핏 + 유사 체형의 실착 후기·스냅</strong>을 제공하는 기능.</p>
+      <h3>이름</h3>
+      <p><strong>퍼스널핏.</strong> 퍼스널컬러가 이미 “나에게 맞춘 진단”이라는 인지를 확보한 단어이므로, 이를 패션 핏 영역으로 변형·확장한다.</p>
+      <h3>네이밍 원칙 — “체형 분석”이 아니라 “Fit 정보”</h3>
+      <p>사용자에게 <strong>“체형을 측정합니다 / 분석합니다”</strong>라고 말하지 않는다. 평가받는 느낌을 준다. <strong>개인화</strong> 개념으로 접근한다.</p>
+      <div class="tw"><table>
+        <thead><tr><th>쓰지 않는 표현</th><th>쓰는 표현</th></tr></thead>
+        <tbody>
+          <tr><td>체형 측정 / 체형 분석</td><td>OO님의 <strong>Fit 정보</strong> 저장 · 분석</td></tr>
+          <tr><td>체형 진단</td><td>핏하게 맞춰보기</td></tr>
+        </tbody>
+      </table></div>
+      <p>이 네이밍은 UX 배려인 동시에 <strong>개인정보 거부감을 낮추는 장치</strong>이기도 하다 (→ §14 반론 4).</p>
+    </section>
+
+    <!-- 2 -->
+    <section id="s2">
+      <div class="shead"><span class="snum">02</span><h2>문제 정의</h2><div class="ticks"></div></div>
+      <h3>사용자 문제</h3>
+      <p>온라인에서는 옷을 직접 입어볼 수 없다. 사진·모델 정보·사이즈표·후기만으로 판단해야 한다. 현재 무신사는 <strong>키·몸무게를 입력하면 비슷한 조건의 구매자가 어떤 사이즈를 많이 샀는지</strong> 보여준다 (예: 180cm/80kg → XL).</p>
+      <p><strong>그러나 키·몸무게가 같다고 체형이 같지 않다.</strong> 같은 180cm/80kg 안에도:</p>
+      <ul>
+        <li>어깨가 넓고 근육량이 많은 체형</li>
+        <li>상체가 마른 체형</li>
+        <li>복부가 발달한 체형</li>
+        <li>하체가 발달한 체형</li>
+        <li>다리가 긴 체형 / 상체가 긴 체형</li>
+      </ul>
+      <p>이 차이가 반영되지 않아 추천 사이즈를 사도 <strong>작거나 크거나 예상과 다른 핏</strong>이 된다.</p>
+      <h3>문제의 재정의 — 사이즈가 아니라 “예상 핏”</h3>
+      <div class="key">
+        <span class="tag">재정의</span>
+        <p>같은 신체 조건이라도 누군가는 정핏을, 누군가는 오버핏이나 슬림핏을 원한다. 따라서 이건 맞다/틀리다의 <strong>사이즈 추천 문제가 아니라, 체형 + 선호 스타일을 함께 고려한 “예상 핏”의 문제</strong>다. 이 재정의가 퍼스널핏의 출발점이다.</p>
+      </div>
+      <h3>비즈니스 문제</h3>
+      <p>사이즈 불일치는 온라인 의류 반품의 주요 원인이며, 반품은 물류·검수·재입고의 직접 비용이다. 추천을 불신하면 → 사이즈 관련 반품·교환 증가 → 만족도 하락 → 재구매 이탈.</p>
+    </section>
+
+    <!-- 3 -->
+    <section id="s3">
+      <div class="shead"><span class="snum">03</span><h2>근거 — 실제 무신사 데이터에서 확인한 것</h2><div class="ticks"></div></div>
+      <div class="key">
+        <span class="tag">지위 — 진짜 근거</span>
+        <p>이 섹션은 <strong>전부 실제 무신사 API에서 관측한 사실</strong>이다 (상품 7개·리뷰 657건). 합성 데이터가 아니다. <strong>발표에서 근거로 써도 되는 유일한 재료.</strong> 수집 도구: <code>musinsa-product</code>, <code>musinsa-review</code> 스킬.</p>
+      </div>
+
+      <h3>3.1 키·몸무게로는 핏을 구분할 수 없다 <span class="pill real">핵심</span></h3>
+      <p>같은 체격 · 같은 상품 · 같은 사이즈인데 평가가 정반대인 <strong>실제 사례</strong>:</p>
+      <div class="tw"><table class="num">
+        <thead><tr><th>상품</th><th>사이즈</th><th>체격</th><th>평가 A</th><th>평가 B</th></tr></thead>
+        <tbody>
+          <tr><td>쿠어 데님</td><td>M</td><td>173/62</td><td>정사이즈</td><td>조금 큼</td></tr>
+          <tr><td>무신사스탠다드 슬랙스</td><td>30인치</td><td>175/65</td><td>정사이즈</td><td><strong>많이 큼</strong></td></tr>
+          <tr><td>무신사스탠다드 슬랙스</td><td>32인치</td><td>179/77</td><td>정사이즈</td><td><strong>많이 큼</strong></td></tr>
+          <tr><td>무신사스탠다드 슬랙스</td><td>32인치</td><td>185/75</td><td>정사이즈</td><td><strong>많이 큼</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>무신사가 지금 가진 정보(키·몸무게)로는 이 둘을 구분할 방법이 없다.</strong> 퍼스널핏이 필요한 이유는 가설이 아니라 이미 데이터에 있다.</p>
+
+      <h3>3.2 사이즈 체계가 3종류라 애초에 비교가 불가능하다</h3>
+      <div class="tw"><table>
+        <thead><tr><th>체계</th><th>상품</th></tr></thead>
+        <tbody>
+          <tr><td>alpha</td><td>쿠어 S/M/L/XL · 무신사스탠다드 S~3XL</td></tr>
+          <tr><td><strong>inch</strong></td><td>무신사스탠다드 슬랙스 26~42</td></tr>
+          <tr><td><strong>numeric</strong></td><td>러프사이드 1/2/3, 1/2/3/4</td></tr>
+        </tbody>
+      </table></div>
+      <p>러프사이드 “2”와 쿠어 “M”을 소비자가 무슨 수로 비교하나. <strong>실측으로 정규화하는 것 말고는 방법이 없다</strong> — 퍼스널핏의 존재 이유.</p>
+
+      <h3>3.3 지금의 사이즈 신호는 주관적이고 노이즈가 많다</h3>
+      <div class="tw"><table class="num">
+        <thead><tr><th>지표</th><th>값</th></tr></thead>
+        <tbody>
+          <tr><td>사이즈 설문 <strong>미응답</strong></td><td>230/657건 (35%) — <em>상품별 편차 0~90%</em></td></tr>
+          <tr><td>같은 체격·상품·사이즈인데 <strong>평가가 갈린 그룹</strong></td><td><strong>16개</strong></td></tr>
+          <tr><td><strong>같은 사람이 자기 자신과 모순</strong></td><td><strong>6건</strong></td></tr>
+        </tbody>
+      </table></div>
+<pre><code>슈펑맨       슬랙스 36인치 → 정사이즈 ×6, 매우 작음 ×1
+옳게된소비자   슬랙스 29인치 → 정사이즈 ×3, 조금 큼 ×1
+야무진크랩     쿠어 데님 L  → 설문은 "조금 작음", 본문은 "라지가 편하게 맞네요"</code></pre>
+      <p>설문 응답조차 본인 리뷰 텍스트와 어긋난다. <strong>객관적 실측이 필요한 이유가 이것이다.</strong></p>
+
+      <h3>3.4 무신사엔 실측 스키마가 있는데 채워지지 않는다</h3>
+      <p>조사한 상품 7개 <strong>전부</strong> <code>specDesc</code>가 비어 있고, 사이즈별 실측을 구조화 제공하는 상품이 없다. 브랜드는 실측을 <strong>상세 이미지에 그려 넣는다</strong>. 핏 정보도 세 군데로 흩어져 있다:</p>
+      <div class="tw"><table>
+        <thead><tr><th>위치</th><th>채우는 브랜드</th><th>예시</th></tr></thead>
+        <tbody>
+          <tr><td>구조화 속성 <code>materials.핏</code></td><td>무신사 스탠다드 (자사)</td><td><code>핏=오버 사이즈</code></td></tr>
+          <tr><td>설명 텍스트 <code>goodsContents</code></td><td>러프사이드</td><td>“여유로운 실루엣”</td></tr>
+          <tr><td>상품명</td><td>쿠어, 무신사 스탠다드</td><td>“오버핏 티셔츠”</td></tr>
+          <tr><td><strong>어디에도 없음</strong></td><td>쿠어 데님</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <div class="key">
+        <span class="tag">함의</span>
+        <p><strong>자사 브랜드는 채우고 입점 브랜드는 안 채운다.</strong> → 무신사는 스키마를 이미 갖췄다. <strong>문제는 표준이 아니라 채움률이다.</strong> → 이건 곧 §12 B2B 전략(브랜드가 실측을 등록할 유인 설계)의 근거가 된다.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section id="s4">
+      <div class="shead"><span class="snum">04</span><h2>가설</h2><div class="ticks"></div></div>
+      <div class="key">
+        <span class="tag">Core Hypothesis</span>
+        <p><strong>사용자의 실제 신체 치수와 선호 핏을 상품 실측 정보에 연결하면, 사용자가 구매 전에 실제 착용 핏을 더 정확히 예상할 수 있고, 그 결과 사이즈 관련 반품률은 낮아지고 구매 만족도와 전환율은 높아질 것이다.</strong></p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section id="s5">
+      <div class="shead"><span class="snum">05</span><h2>목표 &amp; 성공 지표</h2><div class="ticks"></div></div>
+      <div class="warn">
+        <span class="tag">의도적 결정</span>
+        <p><strong>목표 수치를 넣지 않는다.</strong> baseline이 없는 상태에서 “반품률 30% 감소” 같은 숫자는 근거 없는 창작이다. 방향과 <strong>측정 방법</strong>까지만 정의한다.</p>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>구분</th><th>지표</th><th>방향</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3">비즈니스</td><td>사이즈 관련 반품률</td><td>↓</td></tr>
+          <tr><td>사이즈 교환률</td><td>↓</td></tr>
+          <tr><td>상품 구매 전환율 (상세 → 결제)</td><td>↑</td></tr>
+          <tr><td rowspan="3">기능</td><td>추천 사이즈 실제 선택률</td><td>↑</td></tr>
+          <tr><td>Fit 정보 입력 완료율</td><td>↑</td></tr>
+          <tr><td>유사 체형 스냅·후기 클릭률</td><td>↑</td></tr>
+          <tr><td rowspan="2">품질</td><td>구매 후 핏 만족도 (설문/별점)</td><td>↑</td></tr>
+          <tr><td>리뷰 內 “크다/작다” 언급 비율 (NLP)</td><td>↓</td></tr>
+        </tbody>
+      </table></div>
+      <h3>검증 설계 — A/B</h3>
+      <div class="tw"><table>
+        <thead><tr><th>비교</th><th>목적</th></tr></thead>
+        <tbody>
+          <tr><td>Fit 입력 vs 미입력 <strong>전환율</strong></td><td>기능이 구매 결정에 기여하는가</td></tr>
+          <tr><td>Fit 입력 vs 미입력 <strong>재구매율</strong></td><td>록인이 실제로 발생하는가</td></tr>
+        </tbody>
+      </table></div>
+      <p>리뷰 텍스트의 “크다/작다” 언급 증감은 NLP로 자동 집계 가능하며, <strong>설문 미응답률이 높아도(§3.3) 측정되는 신호</strong>라는 장점이 있다.</p>
+    </section>
+
+    <!-- 6 -->
+    <section id="s6">
+      <div class="shead"><span class="snum">06</span><h2>유저 시나리오</h2><div class="ticks"></div></div>
+      <h3>진입 — QR이 1순위 진입점</h3>
+      <p>줄자 사은품에 QR을 프린트해 <strong>측정 페이지로 바로 연결</strong>한다. 오프라인 이벤트에서도 직원이 대신 입력하면 부하가 크므로, <strong>측정은 도와주되 입력은 QR로 유도</strong>한다.</p>
+<pre><code>[QR 스캔]
+    ▼
+[측정 가이드]  부위별 측정 영상 · 2회 측정 유도
+    ▼ CTA "내 Fit 정보 입력하기"
+[Fit 입력]     어깨·가슴·허리·엉덩이 + 키/몸무게 + 선호 핏 → 저장
+    ▼
+[메인]         상품 목록 · 네비에 "내 Fit 정보 ✓"
+    ▼
+[상품 상세]  ← 핵심 데모 화면
+   ① 진입 즉시 · 사이즈 선택 전
+        Fit 정보 감지 → /api/similar-users  (체형만, 사이즈 무관)
+        · 유사 체형 스냅·후기 상위 노출
+        · 추천 사이즈 배지 ("L 추천")
+   ② 사이즈 선택 → /api/fit-recommend  (체형 + 사이즈)
+        · 부위별 핏 예측 (내 치수 vs 상품 실측)
+        · Claude 자연어 설명
+   ③ 사이즈 변경 → ②를 매번 재실행
+        (스냅·후기는 갱신되지 않는다 — 사이즈와 무관하므로)
+   ④ 결제하기
+    ▼
+[프로필]       Fit 정보 확인 · 수정</code></pre>
+
+      <h3>6.3 AI 개입 지점은 둘이고, 성격이 다르다 <span class="pill real">핵심</span></h3>
+      <div class="tw"><table>
+        <thead><tr><th>시점</th><th>호출</th><th>입력</th><th>사이즈 변경 시</th></tr></thead>
+        <tbody>
+          <tr><td><strong>상품 진입 즉시</strong></td><td><code>/api/similar-users</code></td><td><strong>체형만</strong></td><td><strong>갱신 안 됨</strong> (사이즈 무관)</td></tr>
+          <tr><td><strong>사이즈 선택·변경마다</strong></td><td><code>/api/fit-recommend</code></td><td>체형 <strong>+ 사이즈</strong></td><td><strong>매번 재계산</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>이 구분이 곧 API가 둘로 갈리는 이유다.</strong> 유사 체형 스냅·후기는 사이즈와 무관하게 체형만으로 결정되고, 핏 분석만 사이즈에 종속된다.</p>
+      <div class="note">
+        <span class="tag">추천 사이즈 배지는 누가 계산하나</span>
+        <p><code>fit-recommend</code>의 <strong>규칙 계산부</strong>다. 진입 시 <strong>전 사이즈에 대해 여유량을 계산해 최적 사이즈 하나를 고른다</strong> (LLM 호출 없음). 이후 사이즈 버튼을 누를 때마다 <strong>선택된 사이즈 하나만</strong> 재계산하고 Claude 설명을 붙인다. <code>similar-users</code>는 배지와 무관하다.</p>
+      </div>
+      <div class="warn">
+        <span class="tag">⚠ 시점(when) ≠ 배치(where)</span>
+        <p>위 순서는 <strong>시간 순서</strong>다. 화면의 세로 배치 순서는 §7.4에 따로 있다. 스냅·후기는 <strong>진입 즉시 뜨지만</strong>, 화면에서는 추천 배지·핏 분석 <strong>아래</strong>에 놓인다.</p>
+      </div>
+      <div class="key">
+        <span class="tag">데모 하이라이트</span>
+        <p><strong>핵심 인터랙션 = 사이즈 버튼을 바꿀 때마다 핏 분석이 갱신되는 순간.</strong> 데모의 임팩트 포인트는 여기 하나다.</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section id="s7">
+      <div class="shead"><span class="snum">07</span><h2>페이지 명세 (5개)</h2><div class="ticks"></div></div>
+      <div class="tw"><table>
+        <thead><tr><th>#</th><th>페이지</th><th>경로</th><th>진입</th><th>핵심 역할</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>메인</td><td><code>/</code></td><td>직접</td><td>상품 목록, 캠페인 배너</td></tr>
+          <tr><td>2</td><td>측정 가이드</td><td><code>/measure-guide</code></td><td><strong>QR</strong></td><td>부위별 측정법 + 영상</td></tr>
+          <tr><td>3</td><td>Fit 입력</td><td><code>/fit-input</code></td><td>가이드 → / 프로필 →</td><td>치수 + 선호 핏 저장</td></tr>
+          <tr><td>4</td><td>상품 상세</td><td><code>/product/[id]</code></td><td>메인 →</td><td><strong>핏 추천 + 부위별 예측 + 유사 체형 스냅/후기</strong></td></tr>
+          <tr><td>5</td><td>프로필</td><td><code>/profile</code></td><td>네비 →</td><td>Fit 정보 확인/수정</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note">
+        <span class="tag">디자인 전략</span>
+        <p>무신사 UI를 그대로 카피한다. <strong>디자인 고민 시간을 0으로 만들어 3시간을 전부 기능에 쓴다.</strong></p>
+      </div>
+      <h3>7.2 측정 가이드 (QR 랜딩)</h3>
+      <ul>
+        <li>부위별 <strong>짧은 영상</strong>으로 측정법 안내 (어깨/가슴/허리/엉덩이)</li>
+        <li><strong>오차 최소화 장치: 같은 부위 2회 측정 유도</strong></li>
+        <li>하단 CTA → Fit 입력</li>
+      </ul>
+      <h3>7.3 Fit 입력</h3>
+      <ul>
+        <li>입력: 어깨·가슴·허리·엉덩이 + 키·몸무게 + 선호 핏(슬림/정핏/오버핏)</li>
+        <li><strong>키·몸무게 대비 비정상 값은 재측정 요구</strong> (이상값 필터)</li>
+        <li><strong>핏 선호도 저장 · 언제든 수정 가능</strong></li>
+        <li>저장 → localStorage (로그인 없이 데모 가능)</li>
+        <li>저장 완료 시 <strong>무신사 포인트 즉시 지급</strong> (실서비스 기준)</li>
+      </ul>
+      <h3>7.4 상품 상세 — 핵심 데모</h3>
+      <p><strong>화면 배치 (위 → 아래)</strong> — 로그의 사용자 결정: <em>A는 상단 추천으로, B·D를 함께 노출</em></p>
+      <div class="tw"><table>
+        <thead><tr><th>순서</th><th>요소</th><th>갱신 시점</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>추천 사이즈 배지</strong> — 상단</td><td>진입 시 1회</td></tr>
+          <tr><td>2</td><td><strong>부위별 예상 핏</strong> — 내 치수 vs 상품 실측</td><td><strong>사이즈 변경마다</strong></td></tr>
+          <tr><td>3</td><td><strong>AI 자연어 설명</strong> — Claude 생성</td><td><strong>사이즈 변경마다</strong></td></tr>
+          <tr><td>4</td><td><strong>유사 체형 스냅·후기</strong></td><td>진입 시 1회 (사이즈 무관)</td></tr>
+        </tbody>
+      </table></div>
+      <p>4번은 <strong>화면에서 아래</strong>에 있지만 <strong>시간상으로는 진입 즉시</strong> 뜬다 (§6.3). <strong>배치 순서 ≠ 실행 순서.</strong></p>
+    </section>
+
+    <!-- 8 -->
+    <section id="s8">
+      <div class="shead"><span class="snum">08</span><h2>핵심 기능 상세</h2><div class="ticks"></div></div>
+
+      <h3>8.1 핏 판정 + 자연어 설명 <code>/api/fit-recommend</code></h3>
+      <p><strong>입력</strong>: 사용자 치수 + 선택 사이즈 + 선호 핏 + 상품 실측<br>
+      <strong>계산</strong>: 부위별 여유량 = (상품 실측 환산) − (사용자 치수)</p>
+
+      <div class="note">
+        <span class="tag">카테고리별 측정 축</span>
+        <p><strong>카테고리마다 비교할 축이 다르다.</strong> 데님 팬츠에서 어깨·가슴을 비교하는 건 무의미하다. 상품이 선언한 측정 포인트와 <strong>겹치는 축만</strong> 비교한다. (<code>mock/categories.json</code>)</p>
+      </div>
+
+      <h4>하의 (bottom)</h4>
+      <div class="tw"><table class="num">
+        <thead><tr><th>축</th><th>신체축</th><th>비교</th><th>가중치</th><th>minEase</th><th>maxEase</th></tr></thead>
+        <tbody>
+          <tr><td>waist</td><td>허리</td><td>둘레</td><td>0.40</td><td>1</td><td>6</td></tr>
+          <tr><td>hip</td><td>엉덩이</td><td>둘레</td><td>0.25</td><td>3</td><td>12</td></tr>
+          <tr><td>thigh</td><td>허벅지</td><td>둘레</td><td>0.20</td><td>2</td><td>14</td></tr>
+          <tr><td>length</td><td>인심</td><td>인심</td><td>0.15</td><td>−2</td><td>6</td></tr>
+        </tbody>
+      </table></div>
+      <h4>상의 (top)</h4>
+      <div class="tw"><table class="num">
+        <thead><tr><th>축</th><th>신체축</th><th>비교</th><th>가중치</th><th>minEase</th><th>maxEase</th></tr></thead>
+        <tbody>
+          <tr><td>shoulder</td><td>어깨</td><td>실폭</td><td>0.35</td><td>−1</td><td>8</td></tr>
+          <tr><td>chest</td><td>가슴</td><td>둘레</td><td>0.40</td><td>4</td><td>20</td></tr>
+          <tr><td>length</td><td>상체장</td><td>길이</td><td>0.25</td><td>0</td><td>10</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>실측은 <strong>단면(flat)</strong> 기준 — 둘레 비교 시 ×2. 어깨는 실폭(width).</li>
+        <li><strong>신축성 보정</strong>: 상품 신축성만큼 허용 여유폭을 넓힌다. <code>전혀 없음 0 / 거의 없음 0.5 / 적당함 1.5 / 강함 3.0 / 매우 강함 4.5</code></li>
+        <li>상품별 신축성은 <strong>리뷰 설문 Q996의 최빈값</strong>으로 집계 — <span class="pill real">실데이터</span></li>
+      </ul>
+
+      <h4>선호 핏 목표 여유량</h4>
+      <div class="tw"><table class="num">
+        <thead><tr><th>하의</th><th>waist</th><th>hip</th><th>thigh</th></tr></thead>
+        <tbody>
+          <tr><td>slim</td><td>1.5</td><td>4</td><td>3</td></tr>
+          <tr><td>regular</td><td>3</td><td>7</td><td>7</td></tr>
+          <tr><td>wide</td><td>4.5</td><td>10</td><td>12</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tw"><table class="num">
+        <thead><tr><th>상의</th><th>shoulder</th><th>chest</th></tr></thead>
+        <tbody>
+          <tr><td>slim</td><td>0</td><td>6</td></tr>
+          <tr><td>regular</td><td>2.5</td><td>12</td></tr>
+          <tr><td>overfit</td><td>6</td><td>18</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="warn">
+        <span class="tag">설계 결정 — 핏 라벨은 엔진 입력이 아니다</span>
+        <p>핏 판정은 <strong>오직 수치 비교로만</strong> 이뤄진다. 상품의 핏 라벨(오버핏/루즈 등)은 <strong>표시용 보조정보</strong>일 뿐이다.</p>
+        <p>이유: §3.4에서 확인했듯 핏 라벨은 세 군데에 흩어져 있고 <strong>아예 없는 상품도 있다</strong>. 엔진이 라벨에 의존하면 라벨 없는 상품에서 그대로 붕괴한다. <strong>수치는 항상 있다</strong>(실측만 있으면).</p>
+      </div>
+
+      <h4>Claude 프롬프트 (2~3문장 설명 생성)</h4>
+<pre><code>사용자는 [선호 핏]을 원함.
+어깨 여유 +2cm, 가슴 여유 +5cm, 허리 여유 +6cm.
+선택 사이즈 L에 대한 핏을 한국어로 자연스럽게 2문장으로 설명해줘.</code></pre>
+      <p><strong>디바운싱 300ms 필수.</strong> 사이즈 버튼을 바꿀 때마다 호출되므로, 연타 시 중복 호출이 배수로 늘어난다.</p>
+
+      <h3>8.2 유사 체형 매칭 <code>/api/similar-users</code></h3>
+<pre><code>사용자 벡터 = [shoulder, chest, waist, hip]  (정규화)
+리뷰어 벡터들과 유클리드 거리 계산
+→ 거리 가까운 상위 5명의 스냅 + 후기 반환
+→ 같은 핏 선호도면 가중치 +0.3</code></pre>
+      <div class="key">
+        <span class="tag">가치의 완성</span>
+        <p><strong>이 기능이 있어야 가치가 완성된다.</strong> 사이즈만 추천하는 게 아니라 <strong>나와 체형이 유사한 사람의 스냅·후기</strong>를 보여줘야 반품률을 떨어뜨리고 만족도를 높인다.</p>
+      </div>
+      <p>체형 벡터는 학습된 임베딩이 아니라 <strong>실측값 자체가 벡터</strong>다. 별도 임베딩 모델이 필요 없다.</p>
+    </section>
+
+    <!-- 9 -->
+    <section id="s9">
+      <div class="shead"><span class="snum">09</span><h2>데이터</h2><div class="ticks"></div></div>
+      <h3>mock 현황</h3>
+      <p>상품 <strong>7개</strong> · 유저 <strong>424명</strong> · 리뷰 <strong>657건</strong> · 스냅 <strong>201건</strong><br>
+      재생성 <code>python3 tools/build_mock.py</code> · 검증 <code>python3 tools/verify_mock.py</code></p>
+      <div class="tw"><table>
+        <thead><tr><th>파일</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td><code>categories.json</code></td><td>상의/하의 측정축 + 체형축 매핑 + 신축성 보정</td></tr>
+          <tr><td><code>products.json</code></td><td>상품 7개 — 기본정보·핏라벨·신축성 + 사이즈별 실측</td></tr>
+          <tr><td><code>users.json</code></td><td>체형 프로필 424명</td></tr>
+          <tr><td><code>reviews.json</code></td><td>리뷰 657건</td></tr>
+          <tr><td><code>snaps.json</code></td><td>착용샷 201건 (CDN 이미지 HTTP 200 확인)</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>실데이터 / 합성 경계 <span class="pill syn">중요</span></h3>
+      <div class="warn"><span class="tag">발표 주의</span><p>이 경계를 흐리면 안 된다.</p></div>
+      <div class="tw"><table>
+        <thead><tr><th>필드</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td>상품명·브랜드·가격·카테고리·썸네일·사이즈옵션</td><td><span class="pill real">실제</span></td></tr>
+          <tr><td>리뷰어 키·몸무게·성별</td><td><span class="pill real">실제</span></td></tr>
+          <tr><td>구매 사이즈 · 사이즈 평가 · 신축성 평가</td><td><span class="pill real">실제</span></td></tr>
+          <tr><td>리뷰 텍스트 · 착용샷</td><td><span class="pill real">실제</span></td></tr>
+          <tr><td>상품 핏 라벨</td><td><span class="pill real">실제</span> — 3개 출처에서 수집, 출처 기록</td></tr>
+          <tr><td>상품 신축성</td><td><span class="pill real">실제</span> — 리뷰 설문 Q996 최빈값</td></tr>
+          <tr><td><strong>사이즈별 실측</strong></td><td><span class="pill syn">합성</span></td></tr>
+          <tr><td><strong>체형 부위치수</strong></td><td><span class="pill syn">합성</span> — 핏평가 역산 + 키·몸무게 사전값 블렌딩</td></tr>
+          <tr><td><strong>선호핏</strong></td><td><span class="pill syn">합성</span> — 리뷰 텍스트 추론, 신호 없으면 regular</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>저장 형식 — JSON, SQLite 아님</h3>
+      <ul>
+        <li>런타임에 Claude로 가는 건 <strong><code>fit-recommend</code> 페이로드 하나뿐</strong>이다 — 내 프로필 + 상품 실측 + 선택 사이즈 <strong>≈ 400토큰</strong>(§15). <strong><code>similar-users</code>는 LLM을 쓰지 않는다</strong> — 유클리드 거리라 코드에서 끝난다. 즉 <strong>유저 424명이 통째로 프롬프트에 들어가는 게 아니다.</strong> 이 페이로드 크기는 JSON이든 SQLite든 <strong>동일하다.</strong> → <strong>저장 형식은 토큰 비용과 무관하다.</strong></li>
+        <li>현재 규모에서 선형 스캔은 마이크로초. SQLite의 성능 이득은 0인데 스키마·드라이버·시딩·쿼리로 <strong>3시간 중 30~40분</strong>을 먹는다.</li>
+        <li>JSON은 <code>import users from '@/mock/users.json'</code> 한 줄이면 끝이고 타입 추론도 공짜.</li>
+      </ul>
+      <div class="key"><span class="tag">판단</span><p><strong>무리는 조회가 아니라 셋업 시간에 있다.</strong> SQLite는 수천 건부터 값을 한다.</p></div>
+
+      <h3>상태 관리</h3>
+      <div class="tw"><table>
+        <thead><tr><th>데이터</th><th>위치</th></tr></thead>
+        <tbody>
+          <tr><td>상품·리뷰·스냅·유저 풀</td><td>mock JSON (빌드타임 import)</td></tr>
+          <tr><td><strong>내가 입력한 신체치수·선호핏</strong></td><td><strong>localStorage</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p>localStorage가 QR 모바일 플로우에 특히 맞는다 — 측정 가이드에서 입력한 치수가 상품 상세까지 살아남고, “수정 가능”은 같은 키에 다시 쓰면 끝. <strong>백엔드가 필요 없다.</strong></p>
+    </section>
+
+    <!-- 10 -->
+    <section id="s10">
+      <div class="shead"><span class="snum">10</span><h2>아키텍처</h2><div class="ticks"></div></div>
+<pre><code>[Next.js App]
+├── pages/
+│   ├── /                  메인 (상품 목록)
+│   ├── /measure-guide     측정 가이드 (QR 랜딩)
+│   ├── /fit-input         Fit 정보 입력
+│   ├── /product/[id]      상품 상세
+│   └── /profile           프로필
+│
+├── /api/
+│   ├── /fit-recommend     핏 계산 + Claude 자연어 설명
+│   └── /similar-users     유사 체형 매칭 → 스냅/후기
+│
+└── /mock/ (JSON)
+    ├── categories.json  products.json
+    ├── users.json       reviews.json  snaps.json</code></pre>
+      <p><strong>선택 근거</strong>: Next.js + API Routes로 프론트/백을 통합해 셋업을 최소화하고, LLM 호출은 서버 라우트에 두어 키 노출을 피한다. <strong>3시간 안에 완성 확률이 가장 높은 구성.</strong></p>
+    </section>
+
+    <!-- 11 -->
+    <section id="s11">
+      <div class="shead"><span class="snum">11</span><h2>스코프 — 내일 3시간에 무엇을 만드는가</h2><div class="ticks"></div></div>
+      <div class="key">
+        <span class="tag">로그의 명시적 결정</span>
+        <p>3시간 개인전에서는 <strong>“실제 동작하는 핵심 한 가지”</strong>를 중심에 두고 나머지는 설계·흐름으로 보여준다. 오늘 뼈대 + mock 완성 → 내일 조립.</p>
+      </div>
+      <h3>MVP — 내일 실제로 동작해야 함</h3>
+      <div class="tw"><table>
+        <thead><tr><th>항목</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td>mock 데이터 5종</td><td>✅ <strong>오늘 완료</strong></td></tr>
+          <tr><td>무신사 데이터 수집 스킬 2종</td><td>✅ <strong>오늘 완료</strong></td></tr>
+          <tr><td>5개 페이지 (무신사 UI 카피)</td><td>⬜ 내일</td></tr>
+          <tr><td><strong>사이즈 버튼 → 부위별 핏 갱신 (라이브)</strong></td><td>⬜ 내일 — <strong>데모 하이라이트</strong></td></tr>
+          <tr><td><code>/api/fit-recommend</code> — 규칙 계산 + Claude 설명</td><td>⬜ 내일</td></tr>
+          <tr><td><code>/api/similar-users</code> — 유클리드 거리 Top N</td><td>⬜ 내일</td></tr>
+          <tr><td>localStorage Fit 프로필</td><td>⬜ 내일</td></tr>
+        </tbody>
+      </table></div>
+      <h3>MVP에 포함하지 않음 — 설계·발표로만 제시</h3>
+      <div class="tw"><table>
+        <thead><tr><th>항목</th><th>왜 제외</th></tr></thead>
+        <tbody>
+          <tr><td>RAG / 벡터 DB (pgvector·Pinecone)</td><td>424명 규모에서 선형 스캔이 마이크로초 — 이득 0</td></tr>
+          <tr><td>실제 로그인·서버 DB</td><td>localStorage로 데모 충분</td></tr>
+          <tr><td>오프라인 이벤트·줄자·포인트 지급</td><td>실서비스 캠페인 레이어</td></tr>
+          <tr><td>B2B 브랜드 리포트</td><td>데이터 축적 이후</td></tr>
+          <tr><td>측정 가이드 실제 영상 촬영</td><td>자리만 잡고 플레이스홀더</td></tr>
+        </tbody>
+      </table></div>
+      <div class="warn">
+        <span class="tag">발표에서도 지킨다</span>
+        <p>RAG·B2B·캠페인을 <strong>“만들었다”가 아니라 “이렇게 확장된다”</strong>로 말한다.</p>
+        <p><strong>덱과의 관계</strong>: PRD 모노덱의 To-Be(“유사 체형 벡터 검색(RAG)”, B2B 인사이트)는 <strong>완성된 비전</strong>을 서술한 것이고, 이 문서의 MVP + 확장 경로(§15)는 <strong>그 비전의 단계화</strong>다. 매칭 로직은 MVP·확장 모두 동일한 유클리드 거리이며, RAG는 규모가 커질 때 바뀌는 <strong>인덱싱 전략</strong>이지 다른 알고리즘이 아니다.</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section id="s12">
+      <div class="shead"><span class="snum">12</span><h2>비즈니스 가치</h2><div class="ticks"></div></div>
+      <h3>플라이휠</h3>
+<pre><code>사용자 증가 → 체형 데이터 축적 → 추천 정확도 향상
+   → 반품 감소 · 만족도 상승 → 재구매 · 신규 유입 → (반복)</code></pre>
+      <p>데이터가 쌓일수록 서비스 품질이 자동으로 높아진다.</p>
+      <h3>사용자 Lock-in</h3>
+      <p><strong>Fit 정보가 무신사 프로필에 저장되는 순간 이탈 비용이 생긴다.</strong> 다른 플랫폼으로 옮기면 처음부터 다시 측정·입력해야 한다. 쿠폰·포인트 록인보다 강력한 이유는 <strong>“내 데이터가 여기 있어서”</strong>이기 때문이다.</p>
+      <h3>입점 브랜드 (B2B)</h3>
+      <div class="tw"><table>
+        <thead><tr><th>가치</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>사이즈 편차 리포트</td><td>브랜드마다 다른 사이즈 기준을 비교 제공 → 무신사 측정의 신뢰도 상승</td></tr>
+          <tr><td>체형 수요 분석</td><td>특정 체형에 잘 맞는 브랜드를 추천 → 브랜드 입지 강화</td></tr>
+          <tr><td>상품 개선 데이터</td><td>체형별 핏 피드백을 입점 브랜드에 제공 → <strong>관계 강결합</strong></td></tr>
+          <tr><td>Fit 인증 배지</td><td>실측 등록 브랜드에 배지 + 노출 우선권</td></tr>
+        </tbody>
+      </table></div>
+      <div class="key">
+        <span class="tag">§3.4와의 연결</span>
+        <p>“스키마는 있는데 채움률이 문제”가 여기서 해결된다. 브랜드에 실측 등록 유인(검색 상위 노출, 반품률 개선 리포트)을 주면 <strong>채움률이 자연히 올라간다.</strong></p>
+      </div>
+      <h3>장기 포지셔닝</h3>
+      <p>단순 커머스 → <strong>체형 데이터 플랫폼</strong>. 멀티 브랜드 사이즈 편차를 비교할 수 있는 <strong>유일한</strong> 플랫폼.</p>
+    </section>
+
+    <!-- 13 -->
+    <section id="s13">
+      <div class="shead"><span class="snum">13</span><h2>캠페인 / GTM</h2><div class="ticks"></div></div>
+      <p>목표: <strong>Fit 데이터 수집을 위한 온보딩 참여율 극대화.</strong></p>
+      <div class="tw"><table>
+        <thead><tr><th>채널</th><th>장치</th></tr></thead>
+        <tbody>
+          <tr><td><strong>온라인</strong></td><td>메인 배너 “핏하게 맞춰볼까?” · 입력 완료 시 무신사 포인트 즉시 지급</td></tr>
+          <tr><td rowspan="3"><strong>오프라인</strong></td><td>특정 금액 이상/이벤트 상품 구매 시 <strong>줄자 사은품</strong> (사용자당 최대 5회)</td></tr>
+          <tr><td>줄자에 <strong>QR 프린트</strong> → 측정 페이지 직결</td></tr>
+          <tr><td>매장 팝업 <strong>단기 측정 이벤트</strong> — 방문 유도 + 측정 제공, <strong>입력은 QR로</strong> (직원 부하 방지)</td></tr>
+          <tr><td><strong>콘텐츠</strong></td><td>무신사TV “나의 퍼스널핏 찾기” 시리즈 · 인플루언서 실착 진단</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 14 -->
+    <section id="s14">
+      <div class="shead"><span class="snum">14</span><h2>예상 반론 &amp; 대응</h2><div class="ticks"></div></div>
+      <div class="tw"><table>
+        <thead><tr><th>#</th><th>반론</th><th>대응</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>“체형 정보 입력하는 사람이 얼마나 되겠냐”</strong></td><td>줄자 사은품 + 포인트 + QR 온보딩의 3중 유인. <strong>퍼스널컬러 진단 시장이 이미 이 수요를 증명</strong>한다. ※ 초기 참여율 데이터가 없다는 건 정직하게 인정 — <strong>가장 강한 반론</strong></td></tr>
+          <tr><td>2</td><td><strong>“자가 측정 오차가 크다”</strong></td><td>부위별 영상 가이드 + <strong>같은 부위 2회 측정</strong> + 키·몸무게 대비 이상값 재측정 요구. 완벽하진 않으며, <strong>오프라인 스태프 측정 → QR 연동</strong>이 가장 강한 반박</td></tr>
+          <tr><td>3</td><td><strong>“실측 없는 상품은?”</strong></td><td>미등록 상품은 <strong>기존 방식 폴백</strong>. 적용 가능 여부를 배지로 표시하고 브랜드에 등록 유인(노출·반품률 개선)을 주면 자연 확장</td></tr>
+          <tr><td>4</td><td><strong>“신체 치수는 민감한 개인정보 아닌가”</strong></td><td>수집 목적 명시 + 비식별화 저장 + <strong>삭제 기능 필수</strong>. “체형 분석”이 아니라 <strong>“Fit 정보”</strong> 네이밍 자체가 거부감 완화 장치</td></tr>
+          <tr><td>5</td><td><strong>“아마존·나이키에 이미 있지 않나”</strong></td><td>글로벌 서비스는 키·몸무게 기반이거나 <strong>자사 브랜드 한정</strong>. <strong>다수 브랜드가 입점한 멀티 플랫폼에서 브랜드 간 사이즈 편차까지 비교</strong>하는 건 무신사만 가능</td></tr>
+          <tr><td>6</td><td><strong>“초기 데이터 없으면 추천 품질이 낮아 역효과 아닌가”</strong></td><td>콜드 스타트 인정. Fit 프로필 없으면 <strong>기존 키·몸무게 방식으로 폴백</strong>, 데이터가 쌓이면 자동 고도화되는 구조</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 15 -->
+    <section id="s15">
+      <div class="shead"><span class="snum">15</span><h2>확장 경로 (MVP 이후)</h2><div class="ticks"></div></div>
+      <h3>AI 비용</h3>
+      <p>핏 설명 1회 (Claude Haiku 기준):</p>
+      <div class="tw"><table class="num">
+        <thead><tr><th>항목</th><th>토큰</th><th>비용</th></tr></thead>
+        <tbody>
+          <tr><td>입력 (사용자 치수 + 상품 실측 + 사이즈)</td><td>~400</td><td>$0.0001</td></tr>
+          <tr><td>출력 (2~3문장)</td><td>~150</td><td>$0.00019</td></tr>
+          <tr><td><strong>1회 합계</strong></td><td><strong>~550</strong></td><td><strong>≈ $0.0003 (0.04원)</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p>추산: 상품 상세 100만 조회 중 Fit 프로필 보유 10% = <strong>10만 호출/일</strong> → <strong>$30/일 (≈4만 원), 월 ≈120만 원.</strong> 플랫폼 규모 대비 감당 가능. 단 <strong>사이즈 변경마다 호출되므로 디바운싱 필수</strong>.</p>
+      <h3>RAG — 규모가 커질 때</h3>
+      <p>체형 벡터는 <strong>실측값 자체가 벡터</strong>이므로 임베딩 모델이 불필요하다. 인덱싱 전략만 규모에 따라 바뀐다.</p>
+      <div class="tw"><table class="num">
+        <thead><tr><th>규모</th><th>방식</th></tr></thead>
+        <tbody>
+          <tr><td>~1만 명</td><td>인메모리 선형 계산으로 충분</td></tr>
+          <tr><td>~100만 명</td><td>pgvector + HNSW 인덱스</td></tr>
+          <tr><td>100만 명 이상</td><td>Pinecone / Weaviate</td></tr>
+        </tbody>
+      </table></div>
+      <p>고도화: 리뷰 텍스트도 임베딩하면 <strong>“비슷한 체형 + 비슷한 핏 불만”</strong> 조합 검색이 열린다.</p>
+      <h3>모델 개선</h3>
+      <p>규칙 기반 실측 비교 + AI 리뷰 분석으로 시작 → 사용자의 구매·착용 피드백이 쌓이면 추천 모델을 지속 개선.</p>
+    </section>
+
+    <!-- 16 -->
+    <section id="s16">
+      <div class="shead"><span class="snum">16</span><h2>리스크 &amp; 한계</h2><div class="ticks"></div></div>
+
+      <h3>순환논리 — 발표에서 절대 헷갈리면 안 되는 경계</h3>
+      <div class="warn">
+        <span class="tag">⚠ 심사 붕괴 지점</span>
+        <p>합성 체형은 <strong>핏 평가에서 역산했다.</strong> 따라서 <strong>“체형이 다르니 평가가 갈린다”는 설계상 당연히 성립하며 발견이 아니다.</strong> 이걸 근거로 내세우면 심사에서 바로 무너진다.</p>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>구분</th><th>지위</th></tr></thead>
+        <tbody>
+          <tr><td>같은 173/62 · 같은 M · 정사이즈 vs 조금 큼</td><td><span class="pill real">실제 API 데이터</span> <strong>진짜 근거</strong></td></tr>
+          <tr><td>그 둘의 허리가 76.0 / 72.4</td><td><span class="pill syn">엔진의 분해 결과</span> 시연용 예시</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>발표 화법:</strong></p>
+      <div class="verdict yes"><span class="m">✅</span><span>“실제 리뷰에 이런 모순이 있다. 퍼스널핏은 이걸 <strong>이렇게 분해한다</strong>.”</span></div>
+      <div class="verdict no"><span class="m">❌</span><span>“퍼스널핏이 <strong>체형 차이를 찾아냈다</strong>.”</span></div>
+
+      <h3>데모 데이터의 한계 <em>(제품의 한계가 아님)</em></h3>
+      <div class="tw"><table>
+        <thead><tr><th>한계</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td><strong>실측은 전부 합성</strong></td><td>이 mock은 <strong>정확도를 증명하지 않는다</strong> — 메커니즘과 UX를 시연한다</td></tr>
+          <tr><td><strong>유저 풀이 대부분 사전값 기반</strong></td><td>424명 중 <strong>134명</strong>은 체형 근거가 전혀 없다(설문 미응답). 유사 체형 매칭이 키·몸무게 baseline을 <strong>이 mock에서 이긴다고 주장할 수 없다</strong></td></tr>
+          <tr><td>리뷰 색상 변형 혼입</td><td>657건 중 190건. 실측은 색상 무관이라 근거로는 유효. <code>isColorVariant</code>에 기록</td></tr>
+          <tr><td><code>MAX_PAGES=12</code> 상한</td><td>3165127(441→240건), 5746364(319→240건) 잘림</td></tr>
+          <tr><td>상품 실측 하드코딩</td><td>상품 추가 시 실측 블록 직접 작성 필요</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>제품 리스크</h3>
+      <div class="tw"><table>
+        <thead><tr><th>리스크</th><th>완화</th></tr></thead>
+        <tbody>
+          <tr><td><strong>참여율</strong> (가장 큰 미검증 변수)</td><td>3중 유인 + 퍼스널컬러 시장 근거. 초기 데이터 없음은 인정</td></tr>
+          <tr><td><strong>자가 측정 오차</strong></td><td>2회 측정 + 이상값 필터 + 오프라인 스태프 측정</td></tr>
+          <tr><td><strong>실측 채움률</strong></td><td>브랜드 등록 유인 설계 (§12). 미등록은 폴백</td></tr>
+          <tr><td><strong>콜드 스타트</strong></td><td>Fit 프로필 없으면 기존 방식 폴백</td></tr>
+          <tr><td><strong>개인정보</strong></td><td>목적 명시 · 비식별화 · 삭제 기능</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>검증 완료 항목 <code>tools/verify_mock.py</code></h3>
+      <div class="tw"><table class="num">
+        <thead><tr><th>검증</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>하의 허리 여유 단조성</td><td>−3.51 &lt; −0.99 &lt; −0.33 ✅</td></tr>
+          <tr><td>상의 가슴 여유 단조성</td><td>+2.10 &lt; +6.37 &lt; +12.22 ✅</td></tr>
+          <tr><td>해부학적 현실성 (사전값 대비 편차 ≤8cm)</td><td>424명 전원, 최대 6.9cm ✅</td></tr>
+          <tr><td>엉덩이/허리 비율</td><td>1.15~1.37 ✅</td></tr>
+          <tr><td>참조 무결성 · 색상 변형 라벨링 · 재현성</td><td>✅</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note">
+        <span class="tag">정직한 결과</span>
+        <p>하의 단조성이 약한 건 <strong>정직한 결과</strong>다. 하의 근거 168명 중 142명이 밴딩 슬랙스라(고무줄 허리 → 평가가 허리를 제약하지 않음, 가중치 0.20) 역산이 거의 움직이지 않는다.</p>
+      </div>
+    </section>
+
+    <!-- A -->
+    <section id="sa">
+      <div class="shead"><span class="snum">A</span><h2>부록 — 결정 로그</h2><div class="ticks"></div></div>
+      <p>프롬프트 로그(<code>logs/</code>)에서 사용자가 직접 내린 결정들.</p>
+      <div class="tw"><table>
+        <thead><tr><th>결정</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>필수 입력 부위</td><td><strong>어깨·가슴·허리·엉덩이 4부위만.</strong> 처음부터 다 받지 않는다</td></tr>
+          <tr><td>핏 선호도</td><td>저장하고 <strong>수정 가능</strong>하게</td></tr>
+          <tr><td>실측 데이터</td><td>무신사에 있다고 <strong>가정</strong>하고 mock으로 처리</td></tr>
+          <tr><td>상품 상세 노출</td><td>추천 사이즈는 <strong>상단</strong>, 부위별 핏 + 유사 체형 스냅/후기를 함께</td></tr>
+          <tr><td>페이지 수</td><td><strong>5개</strong> (측정 가이드는 QR 진입점이라 필수)</td></tr>
+          <tr><td>기술 스택</td><td><strong>Next.js + API Routes + Claude</strong></td></tr>
+          <tr><td>디자인</td><td>무신사 <strong>그대로 카피</strong></td></tr>
+          <tr><td>저장 형식</td><td><strong>JSON</strong> (SQLite 아님)</td></tr>
+          <tr><td>프로젝트명</td><td><strong>퍼스널핏</strong> (퍼스널컬러 변형)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- B -->
+    <section id="sb">
+      <div class="shead"><span class="snum">B</span><h2>부록 — 데이터 수집 스킬</h2><div class="ticks"></div></div>
+      <div class="tw"><table>
+        <thead><tr><th>스킬</th><th>용도</th></tr></thead>
+        <tbody>
+          <tr><td><code>.claude/skills/musinsa-product</code></td><td>상품 정보·가격·사이즈 옵션·핏 속성</td></tr>
+          <tr><td><code>.claude/skills/musinsa-review</code></td><td>리뷰·리뷰어 키/몸무게·사이즈 평가·착용샷</td></tr>
+        </tbody>
+      </table></div>
+      <p>주요 함정(스킬 문서에 상세): <code>pageSize≤20</code> 초과 시 <code>data:null</code> · 색상 변형 리뷰 혼입 · 사이즈 평가 5단계 · <strong>미응답을 정사이즈로 날조 금지</strong> · <code>goodsMaterial</code>은 소재가 아니라 핏 속성 · <strong>리뷰로는 체형을 복원할 수 없다</strong>.</p>
+    </section>
+
+  </main>
+</div>

@@ -1,0 +1,2 @@
+{"timestamp":"2026-07-17T06:00:09.976Z","type":"event_msg","payload":{"type":"user_message","message":"로그 생성 테스트.","images":[],"local_images":[],"text_elements":[]}}
+{"timestamp":"2026-07-17T06:00:12.078Z","type":"event_msg","payload":{"type":"agent_message","message":"로그 생성 테스트 메시지를 확인했습니다.","phase":"final_answer","memory_citation":null}}

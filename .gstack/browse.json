@@ -1,0 +1,9 @@
+{
+  "pid": 41883,
+  "port": 34567,
+  "token": "3468cdc3-ec9f-4a4c-9134-875f36215e77",
+  "startedAt": "2026-07-17T13:09:34.290Z",
+  "serverPath": "/Users/picpal/.claude/skills/gstack/browse/src/server.ts",
+  "mode": "headed",
+  "configHash": "303a7eeccc03078b"
+}

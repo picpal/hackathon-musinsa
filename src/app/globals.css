@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css");
+
+/* 무신사 UI를 스크린샷 레퍼런스로 재현한 토큰. 실제 무신사 CSS를 가져온 게 아니다. */
+@theme {
+  --font-sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    system-ui, sans-serif;
+
+  --color-ms-black: #000000;
+  /* 실제 무신사에서 뽑은 값들 — 순정 검정/빨강이 아니다. */
+  --color-ms-red: #f31110;
+  --color-ms-gnb: #1a1b1f;
+  --color-ms-gray-900: #1a1a1a;
+  --color-ms-gray-700: #666666;
+  --color-ms-gray-500: #999999;
+  --color-ms-gray-300: #cccccc;
+  --color-ms-gray-100: #f5f5f5;
+  --color-ms-line: #eaeaea;
+
+  /* 퍼스널핏 전용 — 무신사 팔레트에 없는 우리 기능 색 */
+  --color-fit-tight: #ff5a5a;
+  --color-fit-good: #00c471;
+  --color-fit-loose: #4a7dff;
+}
+
+html,
+body {
+  background: #fff;
+  color: var(--color-ms-black);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 원본 실측(1440): 콘텐츠 우측 끝이 뷰포트에서 32px. GNB는 폭을 거의 다 쓴다.
+   원본은 좌 153 / 우 32로 비대칭이지만 여기선 좌우를 맞춘다.
+   헤더·본문이 이 컨테이너 하나를 공유해야 세로선이 어긋나지 않는다.
+   데모 머신 폭이 달라도 버티도록 고정 px가 아니라 max-width + auto. */
+.ms-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  /* padding 축약형을 쓰면 같은 요소에 건 Tailwind 상하 패딩이 통째로 죽는다.
+     좌우만 지정한다. */
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

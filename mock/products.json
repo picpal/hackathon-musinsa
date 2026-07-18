@@ -1,0 +1,630 @@
+[
+  {
+    "productId": 5937480,
+    "name": "백 사이드 블루 틴트 진스 (투톤블루)",
+    "styleNo": "CXG2DP18K-TTL",
+    "brand": {
+      "id": "coor",
+      "name": "쿠어",
+      "nameEng": "COOR"
+    },
+    "category": {
+      "code": "bottom",
+      "label": "청/데님 팬츠",
+      "full": "Clothing > 바지 > 청/데님 팬츠"
+    },
+    "sizeSystem": "alpha",
+    "price": {
+      "normal": 165000,
+      "sale": 148500,
+      "discountRate": 10.0
+    },
+    "thumbnail": "/images/goods_img/20260126/5937480/5937480_17696616531236_500.jpg",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "reviewCount": 37,
+    "reviewScore": 5.0,
+    "colorVariants": [],
+    "fitLabel": {
+      "value": null,
+      "raw": null,
+      "source": null
+    },
+    "waistSignalWeight": 0.55,
+    "stretch": {
+      "value": "적당함",
+      "source": "review-survey-mode"
+    },
+    "measurementUnit": "cm",
+    "measurements": {
+      "S": {
+        "waist": 38.0,
+        "hip": 52.0,
+        "thigh": 30.5,
+        "rise": 30.0,
+        "length": 99.0,
+        "hem": 21.5
+      },
+      "M": {
+        "waist": 40.0,
+        "hip": 54.0,
+        "thigh": 32.0,
+        "rise": 31.0,
+        "length": 101.5,
+        "hem": 22.5
+      },
+      "L": {
+        "waist": 42.0,
+        "hip": 56.0,
+        "thigh": 33.5,
+        "rise": 32.0,
+        "length": 104.0,
+        "hem": 23.5
+      },
+      "XL": {
+        "waist": 44.5,
+        "hip": 58.5,
+        "thigh": 35.0,
+        "rise": 33.0,
+        "length": 106.5,
+        "hem": 24.5
+      }
+    },
+    "_source": {
+      "basic": "musinsa-api",
+      "fitLabel": "musinsa-api",
+      "stretch": "musinsa-api",
+      "measurements": "synthetic"
+    }
+  },
+  {
+    "productId": 3165127,
+    "name": "[2PACK] 파이니스트 실켓 오버핏 티셔츠",
+    "styleNo": "CXD3TS01V-2PA",
+    "brand": {
+      "id": "coor",
+      "name": "쿠어",
+      "nameEng": "COOR"
+    },
+    "category": {
+      "code": "top",
+      "label": "반소매 티셔츠",
+      "full": "Clothing > 티셔츠 > 반소매 티셔츠"
+    },
+    "sizeSystem": "alpha",
+    "price": {
+      "normal": 80000,
+      "sale": 44000,
+      "discountRate": 45.0
+    },
+    "thumbnail": "/images/goods_img/20230321/3165127/3165127_17153033644679_500.jpg",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "reviewCount": 441,
+    "reviewScore": 4.8,
+    "colorVariants": [],
+    "fitLabel": {
+      "value": "overfit",
+      "raw": "오버핏",
+      "source": "name"
+    },
+    "waistSignalWeight": 0.55,
+    "stretch": {
+      "value": "적당함",
+      "source": "review-survey-mode"
+    },
+    "measurementUnit": "cm",
+    "measurements": {
+      "S": {
+        "shoulder": 50.0,
+        "chest": 55.0,
+        "sleeve": 22.0,
+        "length": 68.0
+      },
+      "M": {
+        "shoulder": 52.0,
+        "chest": 57.5,
+        "sleeve": 23.0,
+        "length": 70.0
+      },
+      "L": {
+        "shoulder": 54.0,
+        "chest": 60.0,
+        "sleeve": 24.0,
+        "length": 72.0
+      }
+    },
+    "_source": {
+      "basic": "musinsa-api",
+      "fitLabel": "musinsa-api",
+      "stretch": "musinsa-api",
+      "measurements": "synthetic"
+    }
+  },
+  {
+    "productId": 6243568,
+    "name": "컴팩트 샌디 폴로 니트 (다크네이비)",
+    "styleNo": "CMF3KT01C-DNV",
+    "brand": {
+      "id": "coor",
+      "name": "쿠어",
+      "nameEng": "COOR"
+    },
+    "category": {
+      "code": "top",
+      "label": "니트/스웨터",
+      "full": "Clothing > 니트/스웨터"
+    },
+    "sizeSystem": "alpha",
+    "price": {
+      "normal": 98000,
+      "sale": 88200,
+      "discountRate": 10.0
+    },
+    "thumbnail": "/images/goods_img/20260402/6243568/6243568_17751064405958_500.jpg",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "reviewCount": 13,
+    "reviewScore": 4.9,
+    "colorVariants": [],
+    "fitLabel": {
+      "value": "slim",
+      "raw": "컴팩트",
+      "source": "name"
+    },
+    "waistSignalWeight": 0.55,
+    "stretch": {
+      "value": "적당함",
+      "source": "review-survey-mode"
+    },
+    "measurementUnit": "cm",
+    "measurements": {
+      "S": {
+        "shoulder": 42.0,
+        "chest": 48.0,
+        "sleeve": 20.0,
+        "length": 64.0
+      },
+      "M": {
+        "shoulder": 43.5,
+        "chest": 50.0,
+        "sleeve": 21.0,
+        "length": 66.0
+      },
+      "L": {
+        "shoulder": 45.0,
+        "chest": 52.0,
+        "sleeve": 22.0,
+        "length": 68.0
+      },
+      "XL": {
+        "shoulder": 46.5,
+        "chest": 54.0,
+        "sleeve": 23.0,
+        "length": 70.0
+      }
+    },
+    "_source": {
+      "basic": "musinsa-api",
+      "fitLabel": "musinsa-api",
+      "stretch": "musinsa-api",
+      "measurements": "synthetic"
+    }
+  },
+  {
+    "productId": 5746364,
+    "name": "엑스트라 와이드 투 턱 히든 밴딩 슬랙스 [미디엄 그레이]",
+    "styleNo": "MMFPL3C03-MR",
+    "brand": {
+      "id": "musinsastandard",
+      "name": "무신사 스탠다드",
+      "nameEng": "MUSINSA STANDARD"
+    },
+    "category": {
+      "code": "bottom",
+      "label": "슈트 팬츠/슬랙스",
+      "full": "Clothing > 바지 > 슈트 팬츠/슬랙스"
+    },
+    "sizeSystem": "inch",
+    "price": {
+      "normal": 59900,
+      "sale": 53890,
+      "discountRate": 10.0
+    },
+    "thumbnail": "/images/goods_img/20251118/5746364/5746364_17701045604308_500.jpg",
+    "sizes": [
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "36",
+      "38"
+    ],
+    "reviewCount": 62,
+    "reviewScore": 4.9,
+    "colorVariants": [
+      5746361,
+      5746362,
+      5746363,
+      5820531
+    ],
+    "fitLabel": {
+      "value": "overfit",
+      "raw": "오버 사이즈",
+      "source": "attribute"
+    },
+    "waistSignalWeight": 0.2,
+    "stretch": {
+      "value": "적당함",
+      "source": "review-survey-mode"
+    },
+    "measurementUnit": "cm",
+    "measurements": {
+      "26": {
+        "waist": 33.0,
+        "hip": 47.5,
+        "thigh": 33.4,
+        "rise": 29.8,
+        "length": 99.0,
+        "hem": 22.6
+      },
+      "27": {
+        "waist": 34.3,
+        "hip": 48.8,
+        "thigh": 34.5,
+        "rise": 30.1,
+        "length": 99.5,
+        "hem": 22.9
+      },
+      "28": {
+        "waist": 35.6,
+        "hip": 50.1,
+        "thigh": 35.6,
+        "rise": 30.4,
+        "length": 100.0,
+        "hem": 23.3
+      },
+      "29": {
+        "waist": 36.8,
+        "hip": 51.3,
+        "thigh": 36.7,
+        "rise": 30.7,
+        "length": 100.5,
+        "hem": 23.6
+      },
+      "30": {
+        "waist": 38.1,
+        "hip": 52.6,
+        "thigh": 37.8,
+        "rise": 31.0,
+        "length": 101.0,
+        "hem": 24.0
+      },
+      "31": {
+        "waist": 39.4,
+        "hip": 53.9,
+        "thigh": 38.9,
+        "rise": 31.3,
+        "length": 101.5,
+        "hem": 24.4
+      },
+      "32": {
+        "waist": 40.6,
+        "hip": 55.1,
+        "thigh": 40.0,
+        "rise": 31.6,
+        "length": 102.0,
+        "hem": 24.7
+      },
+      "33": {
+        "waist": 41.9,
+        "hip": 56.4,
+        "thigh": 41.0,
+        "rise": 31.9,
+        "length": 102.5,
+        "hem": 25.1
+      },
+      "34": {
+        "waist": 43.2,
+        "hip": 57.7,
+        "thigh": 42.1,
+        "rise": 32.2,
+        "length": 103.0,
+        "hem": 25.4
+      },
+      "36": {
+        "waist": 45.7,
+        "hip": 60.2,
+        "thigh": 44.3,
+        "rise": 32.8,
+        "length": 104.0,
+        "hem": 26.1
+      },
+      "38": {
+        "waist": 48.3,
+        "hip": 62.8,
+        "thigh": 46.5,
+        "rise": 33.4,
+        "length": 105.0,
+        "hem": 26.8
+      },
+      "40": {
+        "waist": 50.8,
+        "hip": 65.3,
+        "thigh": 48.7,
+        "rise": 34.0,
+        "length": 106.0,
+        "hem": 27.5
+      },
+      "42": {
+        "waist": 53.3,
+        "hip": 67.8,
+        "thigh": 50.9,
+        "rise": 34.6,
+        "length": 107.0,
+        "hem": 28.2
+      }
+    },
+    "_source": {
+      "basic": "musinsa-api",
+      "fitLabel": "musinsa-api",
+      "stretch": "musinsa-api",
+      "measurements": "synthetic"
+    }
+  },
+  {
+    "productId": 6124022,
+    "name": "[노홍철 컬래버] 럭키 가이 實行力(실행력) 티셔츠 [블랙]",
+    "styleNo": "MMFTS5D75-BK",
+    "brand": {
+      "id": "musinsastandard",
+      "name": "무신사 스탠다드",
+      "nameEng": "MUSINSA STANDARD"
+    },
+    "category": {
+      "code": "top",
+      "label": "반소매 티셔츠",
+      "full": "Clothing > 티셔츠 > 반소매 티셔츠"
+    },
+    "sizeSystem": "alpha",
+    "price": {
+      "normal": 19900,
+      "sale": 13890,
+      "discountRate": 30.0
+    },
+    "thumbnail": "/images/goods_img/20260312/6124022/6124022_17761530034509_500.jpg",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "reviewCount": 118,
+    "reviewScore": 4.8,
+    "colorVariants": [],
+    "fitLabel": {
+      "value": "regular",
+      "raw": "레귤러",
+      "source": "attribute"
+    },
+    "waistSignalWeight": 0.55,
+    "stretch": {
+      "value": "적당함",
+      "source": "review-survey-mode"
+    },
+    "measurementUnit": "cm",
+    "measurements": {
+      "S": {
+        "shoulder": 44.0,
+        "chest": 50.0,
+        "sleeve": 20.0,
+        "length": 68.0
+      },
+      "M": {
+        "shoulder": 46.0,
+        "chest": 52.0,
+        "sleeve": 21.0,
+        "length": 70.0
+      },
+      "L": {
+        "shoulder": 48.0,
+        "chest": 54.0,
+        "sleeve": 22.0,
+        "length": 72.0
+      },
+      "XL": {
+        "shoulder": 50.0,
+        "chest": 56.0,
+        "sleeve": 23.0,
+        "length": 74.0
+      },
+      "2XL": {
+        "shoulder": 52.0,
+        "chest": 58.0,
+        "sleeve": 24.0,
+        "length": 76.0
+      },
+      "3XL": {
+        "shoulder": 54.0,
+        "chest": 60.0,
+        "sleeve": 25.0,
+        "length": 78.0
+      }
+    },
+    "_source": {
+      "basic": "musinsa-api",
+      "fitLabel": "musinsa-api",
+      "stretch": "musinsa-api",
+      "measurements": "synthetic"
+    }
+  },
+  {
+    "productId": 5070979,
+    "name": "Layer Half Shirt Jacket Black",
+    "styleNo": "RS25111403",
+    "brand": {
+      "id": "roughside",
+      "name": "러프사이드",
+      "nameEng": "ROUGHSIDE"
+    },
+    "category": {
+      "code": "top",
+      "label": "캐주얼 셔츠",
+      "full": "Clothing > 셔츠/남방 > 캐주얼 셔츠"
+    },
+    "sizeSystem": "numeric",
+    "price": {
+      "normal": 148000,
+      "sale": 148000,
+      "discountRate": 0.0
+    },
+    "thumbnail": "/images/goods_img/20250428/5070979/5070979_17464955551582_500.jpg",
+    "sizes": [
+      "1",
+      "2",
+      "3"
+    ],
+    "reviewCount": 4,
+    "reviewScore": 5.0,
+    "colorVariants": [],
+    "fitLabel": {
+      "value": "loose",
+      "raw": "여유로운 실루엣",
+      "source": "description"
+    },
+    "waistSignalWeight": 0.55,
+    "stretch": {
+      "value": null,
+      "source": null
+    },
+    "measurementUnit": "cm",
+    "measurements": {
+      "1": {
+        "shoulder": 48.0,
+        "chest": 58.0,
+        "sleeve": 30.0,
+        "length": 70.0
+      },
+      "2": {
+        "shoulder": 50.0,
+        "chest": 60.0,
+        "sleeve": 31.0,
+        "length": 72.0
+      },
+      "3": {
+        "shoulder": 52.0,
+        "chest": 62.0,
+        "sleeve": 32.0,
+        "length": 74.0
+      }
+    },
+    "_source": {
+      "basic": "musinsa-api",
+      "fitLabel": "musinsa-api",
+      "stretch": "musinsa-api",
+      "measurements": "synthetic"
+    }
+  },
+  {
+    "productId": 4742101,
+    "name": "Easy Para Pants Black",
+    "styleNo": "RS12515012",
+    "brand": {
+      "id": "roughside",
+      "name": "러프사이드",
+      "nameEng": "ROUGHSIDE"
+    },
+    "category": {
+      "code": "bottom",
+      "label": "코튼 팬츠",
+      "full": "Clothing > 바지 > 코튼 팬츠"
+    },
+    "sizeSystem": "numeric",
+    "price": {
+      "normal": 168000,
+      "sale": 168000,
+      "discountRate": 0.0
+    },
+    "thumbnail": "/images/goods_img/20250123/4742101/4742101_17749556281832_500.jpg",
+    "sizes": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "reviewCount": 5,
+    "reviewScore": 3.8,
+    "colorVariants": [
+      4742100
+    ],
+    "fitLabel": {
+      "value": "loose",
+      "raw": "여유로운 실루엣",
+      "source": "description"
+    },
+    "waistSignalWeight": 0.2,
+    "stretch": {
+      "value": null,
+      "source": null
+    },
+    "measurementUnit": "cm",
+    "measurements": {
+      "1": {
+        "waist": 36.0,
+        "hip": 56.0,
+        "thigh": 33.0,
+        "rise": 30.0,
+        "length": 98.0,
+        "hem": 20.0
+      },
+      "2": {
+        "waist": 38.0,
+        "hip": 58.0,
+        "thigh": 34.5,
+        "rise": 31.0,
+        "length": 100.0,
+        "hem": 21.0
+      },
+      "3": {
+        "waist": 40.0,
+        "hip": 60.0,
+        "thigh": 36.0,
+        "rise": 32.0,
+        "length": 102.0,
+        "hem": 22.0
+      },
+      "4": {
+        "waist": 42.0,
+        "hip": 62.0,
+        "thigh": 37.5,
+        "rise": 33.0,
+        "length": 104.0,
+        "hem": 23.0
+      }
+    },
+    "_source": {
+      "basic": "musinsa-api",
+      "fitLabel": "musinsa-api",
+      "stretch": "musinsa-api",
+      "measurements": "synthetic"
+    }
+  }
+]
