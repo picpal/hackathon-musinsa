@@ -2,15 +2,45 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ProductCard from "@/components/ProductCard";
-import { products } from "@/lib/data";
+import TrendNowSection, { type TrendNowItem } from "@/components/home/TrendNowSection";
+import { products, trends, imageUrl, formatPrice } from "@/lib/data";
+import { matchTrendProducts } from "@/lib/trend";
 
 export default function HomePage() {
+  /**
+   * PRD §7.1 트렌드 나우 — trends.json(외부 콘텐츠에서 포착한 핏 신호)과 매칭 근거가
+   * 있는 상품만 서버에서 직렬화해 넘긴다. LLM 없음 — 순수 매칭(§8.3, trend.ts).
+   */
+  const trendItems: TrendNowItem[] = trends
+    .map((t) => {
+      const matched = matchTrendProducts(t, products);
+      return {
+        trendId: t.trend_id,
+        name: t.name,
+        authors: t.signals.independent_authors,
+        contents: t.signals.content_count,
+        sources: t.signals.source_count,
+        spans: [...new Set(t.evidence.map((e) => e.evidence_span))].slice(0, 2),
+        products: matched.slice(0, 5).map(({ product, matchedOn }) => ({
+          productId: product.productId,
+          name: product.name,
+          brand: product.brand.name,
+          image: imageUrl(product.thumbnail),
+          price: formatPrice(product.price.sale),
+          matchedOn,
+        })),
+      };
+    })
+    .filter((t) => t.products.length > 0)
+    .slice(0, 2);
+
   return (
     <>
       <SiteHeader variant="full" />
 
       <main>
         <HeroRow />
+        <TrendNowSection items={trendItems} />
 
         <section className="ms-container pt-14">
           <div className="flex items-end justify-between">

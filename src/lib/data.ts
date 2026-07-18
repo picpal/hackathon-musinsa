@@ -3,14 +3,17 @@ import reviewsJson from "../../mock/reviews.json";
 import snapsJson from "../../mock/snaps.json";
 import usersJson from "../../mock/users.json";
 import categoriesJson from "../../mock/categories.json";
+import trendsJson from "../../mock/trends.json";
 
 import type { Categories, Product, Review, Snap, User } from "./types";
+import type { Trend } from "./trend";
 
 export const products = productsJson as unknown as Product[];
 export const reviews = reviewsJson as unknown as Review[];
 export const snaps = snapsJson as unknown as Snap[];
 export const users = usersJson as unknown as User[];
 export const categories = categoriesJson as unknown as Categories;
+export const trends = trendsJson as unknown as Trend[];
 
 /** mock의 thumbnail은 CDN 상대경로다. */
 export const CDN = "https://image.msscdn.net";

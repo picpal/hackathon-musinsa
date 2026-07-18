@@ -34,9 +34,12 @@ function bodyOf(p: FitProfile) {
 export default function PersonalFitSection({
   productId,
   sizes,
+  trendSlot,
 }: {
   productId: number;
   sizes: string[];
+  /** PRD §7.4 배치 순서 2번 — 추천 배지 바로 아래·부위별 막대 위. 매칭 없으면 undefined. */
+  trendSlot?: React.ReactNode;
 }) {
   const [profile, setProfile] = useState<FitProfile | null>(null);
   const [ready, setReady] = useState(false);
@@ -136,6 +139,8 @@ export default function PersonalFitSection({
             : `${eased.length}곳 중 ${inRange}곳이 여유 범위에 들어와요`}
         </span>
       </div>
+
+      {trendSlot}
 
       <div className="mt-4">
         <p className="text-[12px] font-bold text-ms-gray-700">사이즈를 눌러보세요</p>

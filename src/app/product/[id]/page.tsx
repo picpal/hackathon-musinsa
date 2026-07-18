@@ -5,6 +5,8 @@ import PersonalFitSection from "@/components/product/PersonalFitSection";
 import SizeTable from "@/components/product/SizeTable";
 import SimilarUsersSection from "@/components/product/SimilarUsersSection";
 import ReviewList from "@/components/product/ReviewList";
+import TrendFitCard from "@/components/product/TrendFitCard";
+import { matchTrendProducts } from "@/lib/trend";
 import {
   categories,
   formatPrice,
@@ -13,6 +15,7 @@ import {
   products,
   reviewsFor,
   snapsFor,
+  trends,
   users,
 } from "@/lib/data";
 
@@ -36,6 +39,13 @@ export default async function ProductPage({
 
   const { price } = product;
   const discounted = price.sale < price.normal;
+
+  // PRD §8.3 — 트렌드는 표시 계층. 매칭 근거(matchedOn) 없으면 카드 자체를 만들지 않는다.
+  const trendMatch = trends
+    .flatMap((t) =>
+      matchTrendProducts(t, [product]).map((m) => ({ trend: t, matchedOn: m.matchedOn })),
+    )
+    .at(0);
 
   return (
     <>
@@ -115,7 +125,15 @@ export default async function ProductPage({
               </div>
 
               {/* PRD §7.4 — 사이즈 선택과 핏 피드백이 붙어 있어야 데모가 성립한다. */}
-              <PersonalFitSection productId={product.productId} sizes={product.sizes} />
+              <PersonalFitSection
+                productId={product.productId}
+                sizes={product.sizes}
+                trendSlot={
+                  trendMatch ? (
+                    <TrendFitCard trend={trendMatch.trend} matchedOn={trendMatch.matchedOn} />
+                  ) : undefined
+                }
+              />
 
               <div className="mt-5 flex items-stretch gap-2">
                 <button
