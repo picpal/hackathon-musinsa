@@ -34,6 +34,23 @@ export default function HomePage() {
     .filter((t) => t.products.length > 0)
     .slice(0, 2);
 
+  /**
+   * 오늘의 추천 정렬 — 트렌드 매칭 상품을 앞으로 (PRD §8.3 "설명과 정렬"의 정렬).
+   * /trend-collector 실행으로 trends.json이 바뀌면 이 순서가 즉시 바뀐다 — 시연 델타.
+   * 판정·추천 사이즈에는 아무 영향 없음. 매칭 근거 없는 상품은 원래 순서 유지.
+   */
+  const trendRank = new Map<number, number>();
+  trends.forEach((t, i) => {
+    for (const { product } of matchTrendProducts(t, products)) {
+      if (!trendRank.has(product.productId)) trendRank.set(product.productId, i);
+    }
+  });
+  const orderedProducts = [...products].sort((a, b) => {
+    const ra = trendRank.get(a.productId) ?? Number.MAX_SAFE_INTEGER;
+    const rb = trendRank.get(b.productId) ?? Number.MAX_SAFE_INTEGER;
+    return ra - rb;
+  });
+
   return (
     <>
       <SiteHeader variant="full" />
@@ -47,7 +64,9 @@ export default function HomePage() {
             <div>
               <h2 className="text-[20px] font-bold leading-tight">오늘의 추천</h2>
               <p className="mt-1 text-[13px] text-ms-gray-500">
-                무신사가 고른 {products.length}개 상품
+                {trendRank.size > 0
+                  ? `지금 떠오르는 핏과 맞는 상품을 앞에 배치했어요 · ${products.length}개`
+                  : `무신사가 고른 ${products.length}개 상품`}
               </p>
             </div>
             <span className="cursor-pointer text-[12px] text-ms-gray-500 underline">
@@ -56,7 +75,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-5 grid grid-cols-5 gap-x-4 gap-y-9">
-            {products.map((product) => (
+            {orderedProducts.map((product) => (
               <ProductCard key={product.productId} product={product} />
             ))}
           </div>

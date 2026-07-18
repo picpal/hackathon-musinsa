@@ -1,11 +1,11 @@
 [
   {
-    "trend_id": "boxy_oversized_tee",
-    "name": "오버핏/박시 티셔츠",
+    "trend_id": "boxy_oversized_tops",
+    "name": "박시/오버핏 큰 실루엣 상의",
     "category": "top",
     "attributes": {
       "silhouette": {
-        "fit": "overfit",
+        "fit": "wide",
         "length": null
       },
       "material": {
@@ -14,9 +14,9 @@
       }
     },
     "signals": {
-      "content_count": 2,
-      "independent_authors": 2,
-      "source_count": 2
+      "content_count": 4,
+      "independent_authors": 4,
+      "source_count": 3
     },
     "evidence": [
       {
@@ -30,6 +30,26 @@
         "synthetic": true
       },
       {
+        "content_id": "mock_02",
+        "url": "mock://youtube/mock_02",
+        "published_at": null,
+        "author_id": "ch_dailymode",
+        "source": "youtube",
+        "original_text": "아빠 옷장에서 꺼낸 듯한 박시한 반팔 코디",
+        "evidence_span": "박시한 반팔 코디",
+        "synthetic": true
+      },
+      {
+        "content_id": "mock_03",
+        "url": "mock://blog/mock_03",
+        "published_at": null,
+        "author_id": "blog_ootd_kim",
+        "source": "blog",
+        "original_text": "어깨가 뚝 떨어지는 루즈한 티가 다시 보이기 시작했다",
+        "evidence_span": "어깨가 뚝 떨어지는 루즈한 티가 다시 보이기 시작했다",
+        "synthetic": true
+      },
+      {
         "content_id": "mock_04",
         "url": "mock://news/mock_04",
         "published_at": null,
@@ -40,6 +60,6 @@
         "synthetic": true
       }
     ],
-    "confidence": 0.6
+    "confidence": 0.8
   }
 ]
