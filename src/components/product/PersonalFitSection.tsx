@@ -115,7 +115,13 @@ export default function PersonalFitSection({
 
   const current = badge.sizes.find((r) => r.size === size);
   const eased = current?.axes.filter((a) => a.ease !== null) ?? [];
-  const inRange = eased.filter((a) => a.verdict !== "small" && a.verdict !== "big").length;
+
+  // 요약행("N곳 중 M곳…")은 선택 사이즈가 아니라 추천 사이즈 기준으로 계산한다 — PRD 정합성 가드
+  const recommendedResult = badge.sizes.find((r) => r.size === badge.recommended);
+  const recommendedEased = recommendedResult?.axes.filter((a) => a.ease !== null) ?? [];
+  const recommendedInRange = recommendedEased.filter(
+    (a) => a.verdict !== "small" && a.verdict !== "big",
+  ).length;
 
   return (
     <section className="mt-5 rounded-[4px] border border-ms-line p-4">
@@ -136,7 +142,7 @@ export default function PersonalFitSection({
         <span className="text-[11px] text-ms-gray-500">
           {badge.noneWearable
             ? "맞는 사이즈가 없을 수 있어요"
-            : `${eased.length}곳 중 ${inRange}곳이 여유 범위에 들어와요`}
+            : `${recommendedEased.length}곳 중 ${recommendedInRange}곳이 여유 범위에 들어와요`}
         </span>
       </div>
 

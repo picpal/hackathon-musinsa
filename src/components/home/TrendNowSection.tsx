@@ -50,7 +50,7 @@ export default function TrendNowSection({ items }: { items: TrendNowItem[] }) {
         });
         if (!res.ok) return;
         const data = await res.json();
-        if (data.recommended) setBadges((b) => ({ ...b, [id]: data.recommended }));
+        if (data.recommended && !data.noneWearable) setBadges((b) => ({ ...b, [id]: data.recommended }));
       } catch {
         /* 배지 실패는 조용히 — 카드 자체는 뜬다 */
       }

@@ -72,6 +72,7 @@ export async function POST(req: Request) {
   const withSnap = scored.filter((x) => snapByUser.has(x.u.userId));
   const withoutSnap = scored.filter((x) => !snapByUser.has(x.u.userId));
   const top = [...withSnap, ...withoutSnap].slice(0, 5);
+  top.sort((a, b) => b.score - a.score);
 
   const items = top.map(({ u, score }) => {
     const snap = snapByUser.get(u.userId);
