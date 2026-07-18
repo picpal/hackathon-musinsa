@@ -1,1 +1,120 @@
-[]
+[
+  {
+    "trend_id": "oversized_relaxed_tshirt",
+    "name": "오버핏·박시 루즈 티셔츠(어깨 떨어지는 실루엣)",
+    "category": "top",
+    "attributes": {
+      "silhouette": {
+        "fit": "overfit",
+        "length": null
+      },
+      "material": {
+        "texture": [],
+        "visual_property": []
+      }
+    },
+    "signals": {
+      "content_count": 4,
+      "independent_authors": 4,
+      "source_count": 3
+    },
+    "evidence": [
+      {
+        "content_id": "mock_01",
+        "url": "mock://youtube/mock_01",
+        "published_at": null,
+        "author_id": "ch_fitlog",
+        "source": "youtube",
+        "original_text": "요즘 티셔츠는 크게 입는 게 대세, 오버핏 실루엣 정리",
+        "evidence_span": "요즘 티셔츠는 크게 입는 게 대세, 오버핏 실루엣 정리"
+      },
+      {
+        "content_id": "mock_02",
+        "url": "mock://youtube/mock_02",
+        "published_at": null,
+        "author_id": "ch_dailymode",
+        "source": "youtube",
+        "original_text": "아빠 옷장에서 꺼낸 듯한 박시한 반팔 코디",
+        "evidence_span": "아빠 옷장에서 꺼낸 듯한 박시한 반팔 코디"
+      },
+      {
+        "content_id": "mock_04",
+        "url": "mock://news/mock_04",
+        "published_at": null,
+        "author_id": "press_fashionbiz",
+        "source": "news",
+        "original_text": "박시 실루엣 상의, 올여름 스트리트 키워드로",
+        "evidence_span": "박시 실루엣 상의, 올여름 스트리트 키워드로"
+      },
+      {
+        "content_id": "mock_03",
+        "url": "mock://blog/mock_03",
+        "published_at": null,
+        "author_id": "blog_ootd_kim",
+        "source": "blog",
+        "original_text": "어깨가 뚝 떨어지는 루즈한 티가 다시 보이기 시작했다",
+        "evidence_span": "어깨가 뚝 떨어지는 루즈한 티가 다시 보이기 시작했다"
+      }
+    ],
+    "confidence": 0.8
+  },
+  {
+    "trend_id": "wide_pants",
+    "name": "와이드 팬츠·통 넓은 하의(데님 포함)",
+    "category": "bottom",
+    "attributes": {
+      "silhouette": {
+        "fit": "wide",
+        "length": null
+      },
+      "material": {
+        "texture": [],
+        "visual_property": []
+      }
+    },
+    "signals": {
+      "content_count": 4,
+      "independent_authors": 4,
+      "source_count": 3
+    },
+    "evidence": [
+      {
+        "content_id": "mock_05",
+        "url": "mock://youtube/mock_05",
+        "published_at": null,
+        "author_id": "ch_denimlab",
+        "source": "youtube",
+        "original_text": "통 넓은 와이드 팬츠 하나로 하체 고민 끝",
+        "evidence_span": "통 넓은 와이드 팬츠 하나로 하체 고민 끝"
+      },
+      {
+        "content_id": "mock_06",
+        "url": "mock://blog/mock_06",
+        "published_at": null,
+        "author_id": "blog_hyeon",
+        "source": "blog",
+        "original_text": "바지는 무조건 넓게, 와이드 데님 입는 법",
+        "evidence_span": "바지는 무조건 넓게, 와이드 데님 입는 법"
+      },
+      {
+        "content_id": "mock_07",
+        "url": "mock://blog/mock_07",
+        "published_at": null,
+        "author_id": "blog_ootd_kim",
+        "source": "blog",
+        "original_text": "슬림한 바지 대신 통이 넉넉한 팬츠로 바꿨다",
+        "evidence_span": "슬림한 바지 대신 통이 넉넉한 팬츠로 바꿨다"
+      },
+      {
+        "content_id": "mock_08",
+        "url": "mock://news/mock_08",
+        "published_at": null,
+        "author_id": "press_styleweek",
+        "source": "news",
+        "original_text": "폭 넓은 팬츠 실루엣, 검색어 상위권 진입",
+        "evidence_span": "폭 넓은 팬츠 실루엣, 검색어 상위권 진입"
+      }
+    ],
+    "confidence": 0.8
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "content_id": "mock_01",
+    "source": "youtube",
+    "url": "mock://youtube/mock_01",
+    "title": "요즘 티셔츠는 크게 입는 게 대세, 오버핏 실루엣 정리",
+    "published_at": null,
+    "author_id": "ch_fitlog",
+    "original_text": "요즘 티셔츠는 크게 입는 게 대세, 오버핏 실루엣 정리",
+    "synthetic": true
+  },
+  {
+    "content_id": "mock_02",
+    "source": "youtube",
+    "url": "mock://youtube/mock_02",
+    "title": "아빠 옷장에서 꺼낸 듯한 박시한 반팔 코디",
+    "published_at": null,
+    "author_id": "ch_dailymode",
+    "original_text": "아빠 옷장에서 꺼낸 듯한 박시한 반팔 코디",
+    "synthetic": true
+  },
+  {
+    "content_id": "mock_03",
+    "source": "blog",
+    "url": "mock://blog/mock_03",
+    "title": "어깨가 뚝 떨어지는 루즈한 티가 다시 보이기 시작했다",
+    "published_at": null,
+    "author_id": "blog_ootd_kim",
+    "original_text": "어깨가 뚝 떨어지는 루즈한 티가 다시 보이기 시작했다",
+    "synthetic": true
+  },
+  {
+    "content_id": "mock_04",
+    "source": "news",
+    "url": "mock://news/mock_04",
+    "title": "박시 실루엣 상의, 올여름 스트리트 키워드로",
+    "published_at": null,
+    "author_id": "press_fashionbiz",
+    "original_text": "박시 실루엣 상의, 올여름 스트리트 키워드로",
+    "synthetic": true
+  },
+  {
+    "content_id": "mock_05",
+    "source": "youtube",
+    "url": "mock://youtube/mock_05",
+    "title": "통 넓은 와이드 팬츠 하나로 하체 고민 끝",
+    "published_at": null,
+    "author_id": "ch_denimlab",
+    "original_text": "통 넓은 와이드 팬츠 하나로 하체 고민 끝",
+    "synthetic": true
+  },
+  {
+    "content_id": "mock_06",
+    "source": "blog",
+    "url": "mock://blog/mock_06",
+    "title": "바지는 무조건 넓게, 와이드 데님 입는 법",
+    "published_at": null,
+    "author_id": "blog_hyeon",
+    "original_text": "바지는 무조건 넓게, 와이드 데님 입는 법",
+    "synthetic": true
+  },
+  {
+    "content_id": "mock_07",
+    "source": "blog",
+    "url": "mock://blog/mock_07",
+    "title": "슬림한 바지 대신 통이 넉넉한 팬츠로 바꿨다",
+    "published_at": null,
+    "author_id": "blog_ootd_kim",
+    "original_text": "슬림한 바지 대신 통이 넉넉한 팬츠로 바꿨다",
+    "synthetic": true
+  },
+  {
+    "content_id": "mock_08",
+    "source": "news",
+    "url": "mock://news/mock_08",
+    "title": "폭 넓은 팬츠 실루엣, 검색어 상위권 진입",
+    "published_at": null,
+    "author_id": "press_styleweek",
+    "original_text": "폭 넓은 팬츠 실루엣, 검색어 상위권 진입",
+    "synthetic": true
+  },
+  {
+    "content_id": "mock_09",
+    "source": "youtube",
+    "url": "mock://youtube/mock_09",
+    "title": "성수동 베이글 맛집 웨이팅 후기",
+    "published_at": null,
+    "author_id": "ch_foodtour",
+    "original_text": "성수동 베이글 맛집 웨이팅 후기",
+    "synthetic": true
+  },
+  {
+    "content_id": "mock_10",
+    "source": "blog",
+    "url": "mock://blog/mock_10",
+    "title": "스키니진 유행은 이제 끝났다는 생각이 든다",
+    "published_at": null,
+    "author_id": "blog_hyeon",
+    "original_text": "스키니진 유행은 이제 끝났다는 생각이 든다",
+    "synthetic": true
+  }
+]
