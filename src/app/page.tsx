@@ -11,7 +11,10 @@ export default function HomePage() {
    * PRD §7.1 트렌드 나우 — trends.json(외부 콘텐츠에서 포착한 핏 신호)과 매칭 근거가
    * 있는 상품만 서버에서 직렬화해 넘긴다. LLM 없음 — 순수 매칭(§8.3, trend.ts).
    */
-  const trendItems: TrendNowItem[] = trends
+  /** 최신 확정 트렌드 우선 — 주기 수집에서 나중에 합류한 신호(델타)가 맨 앞에 온다. */
+  const latestFirst = [...trends].reverse();
+
+  const trendItems: TrendNowItem[] = latestFirst
     .map((t) => {
       const matched = matchTrendProducts(t, products);
       return {
@@ -40,7 +43,7 @@ export default function HomePage() {
    * 판정·추천 사이즈에는 아무 영향 없음. 매칭 근거 없는 상품은 원래 순서 유지.
    */
   const trendRank = new Map<number, number>();
-  trends.forEach((t, i) => {
+  latestFirst.forEach((t, i) => {
     for (const { product } of matchTrendProducts(t, products)) {
       if (!trendRank.has(product.productId)) trendRank.set(product.productId, i);
     }
