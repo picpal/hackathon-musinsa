@@ -150,12 +150,13 @@ export default function PersonalFitSection({
 
       <div className="mt-4">
         <p className="text-[12px] font-bold text-ms-gray-700">사이즈를 눌러보세요</p>
-        <div className="mt-2 flex gap-2">
+        {/* 사이즈 수가 많은 상품(예: 하의 26~38)도 컬럼 안에서 줄바꿈되도록 auto-fit 그리드 */}
+        <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(52px,1fr))] gap-2">
           {sizes.map((s) => (
             <button
               key={s}
               onClick={() => setSelected(s)}
-              className={`h-[42px] min-w-[52px] flex-1 rounded-md border text-[14px] font-bold transition-colors ${
+              className={`h-[42px] rounded-md border text-[14px] font-bold transition-colors ${
                 size === s
                   ? "border-ms-black bg-ms-black text-white"
                   : "border-ms-gray-300 bg-white text-ms-gray-900"

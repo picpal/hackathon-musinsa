@@ -56,7 +56,9 @@ def prior_waist(u):
     h, w = u["height"], u["weight"]
     return 80 + (w - 70) * .65 + (h - 175) * .15 if u["sex"] == "M" else 68 + (w - 55) * .6 + (h - 160) * .1
 
-devs = [(u["nickname"], round(u["body"]["waist"] - prior_waist(u), 1)) for u in users.values()]
+# review-text는 리뷰어가 직접 적은 실측(실데이터)이다 — 합성 현실성 검증 대상이 아니다.
+devs = [(u["nickname"], round(u["body"]["waist"] - prior_waist(u), 1)) for u in users.values()
+        if u["body"]["_axisSource"].get("waist") != "review-text"]
 bad = [d for d in devs if abs(d[1]) > 8]
 check("허리 편차", not bad, f"최대 {max(abs(d[1]) for d in devs):.1f}cm, 초과 {len(bad)}건")
 

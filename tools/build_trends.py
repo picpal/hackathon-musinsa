@@ -32,7 +32,9 @@ SYNTH_SYSTEM = """너는 Scout 결과에서 유사 표현을 대표 트렌드로
   "fit": "slim"|"regular"|"overfit"|"wide"|null,
   "length": "crop"|"regular"|"long"|null,
   "content_ids": [해당 트렌드 근거인 Scout item의 content_id 목록]}]}
-근거 content_id가 2개 미만인 후보는 trends에 넣지 않는다. 새 content_id를 만들지 않는다."""
+같은 category·fit인 후보는 반드시 하나의 트렌드로 통합한다. 하나의 content_id는 정확히
+하나의 트렌드에만 넣는다. 근거 content_id가 2개 미만인 후보는 trends에 넣지 않는다.
+새 content_id를 만들지 않는다."""
 
 
 def load_key():
@@ -118,9 +120,6 @@ def main():
             })
         authors = {e["author_id"] for e in evidence if e["author_id"]}
         sources_kinds = {e["source"] for e in evidence if e["source"]}
-        if len(evidence) < 2 or len(authors) < 2:
-            print(f"SKIP {t.get('trend_id')}: 근거 부족 (insufficient_evidence)")
-            continue
         if t.get("category") not in ("top", "bottom") or t.get("fit") not in FITS + [None] or t.get("length") not in LENGTHS + [None]:
             continue
         # 카테고리별 fit 어휘 정규화 — categories.json fitPreferenceEase 키와 동일한 어휘로 강제.
@@ -145,6 +144,38 @@ def main():
             "evidence": evidence,
             "confidence": round(min(1.0, 0.4 + 0.1 * len(authors)), 2),
         })
+
+    # --- 검증 3: 결정적 병합 (코드) — Synthesizer가 같은 실루엣을 표현 차이로 쪼개거나
+    # 같은 content_id를 여러 트렌드에 중복 귀속시키는 경우가 있다. material 속성을 뽑지 않는
+    # 현 스코프에서 트렌드 정체성은 category×fit뿐이다. length는 병합 대상이 전원 일치할
+    # 때만 유지하고 아니면 null — 근거가 갈리는 값은 주장하지 않는다.
+    # 근거 부족(insufficient_evidence) 게이트는 병합 뒤에 적용한다 — 쪼개진 후보가
+    # 게이트에서 먼저 탈락해 근거가 유실되는 것을 막는다.
+    merged = {}
+    for tr in trends:
+        k = (tr["category"], tr["attributes"]["silhouette"]["fit"])
+        if k in merged:
+            kept = merged[k]
+            seen = {e["content_id"] for e in kept["evidence"]}
+            kept["evidence"] += [e for e in tr["evidence"] if e["content_id"] not in seen]
+            if kept["attributes"]["silhouette"]["length"] != tr["attributes"]["silhouette"]["length"]:
+                kept["attributes"]["silhouette"]["length"] = None
+        else:
+            merged[k] = tr
+    trends = []
+    for tr in merged.values():
+        authors = {e["author_id"] for e in tr["evidence"] if e["author_id"]}
+        kinds = {e["source"] for e in tr["evidence"] if e["source"]}
+        if len(tr["evidence"]) < 2 or len(authors) < 2:
+            print(f"SKIP {tr['trend_id']}: 근거 부족 (insufficient_evidence)")
+            continue
+        tr["signals"] = {
+            "content_count": len(tr["evidence"]),
+            "independent_authors": len(authors),
+            "source_count": len(kinds),
+        }
+        tr["confidence"] = round(min(1.0, 0.4 + 0.1 * len(authors)), 2)
+        trends.append(tr)
 
     out = os.path.join(ROOT, "mock", "trends.json")
     json.dump(trends, open(out, "w"), ensure_ascii=False, indent=2)

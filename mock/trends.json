@@ -1,7 +1,7 @@
 [
   {
-    "trend_id": "top_overfit_boxy_tee",
-    "name": "오버핏/박시 티셔츠 실루엣",
+    "trend_id": "wide_oversized_tshirts_overfit",
+    "name": "오버핏/크게 입는 티셔츠(드롭 숄더·루즈 실루엣 포함)",
     "category": "top",
     "attributes": {
       "silhouette": {
@@ -30,16 +30,6 @@
         "synthetic": true
       },
       {
-        "content_id": "mock_02",
-        "url": "mock://youtube/mock_02",
-        "published_at": null,
-        "author_id": "ch_dailymode",
-        "source": "youtube",
-        "original_text": "아빠 옷장에서 꺼낸 듯한 박시한 반팔 코디",
-        "evidence_span": "박시한 반팔 코디",
-        "synthetic": true
-      },
-      {
         "content_id": "mock_03",
         "url": "mock://blog/mock_03",
         "published_at": null,
@@ -47,6 +37,16 @@
         "source": "blog",
         "original_text": "어깨가 뚝 떨어지는 루즈한 티가 다시 보이기 시작했다",
         "evidence_span": "어깨가 뚝 떨어지는 루즈한 티가 다시 보이기 시작했다",
+        "synthetic": true
+      },
+      {
+        "content_id": "mock_02",
+        "url": "mock://youtube/mock_02",
+        "published_at": null,
+        "author_id": "ch_dailymode",
+        "source": "youtube",
+        "original_text": "아빠 옷장에서 꺼낸 듯한 박시한 반팔 코디",
+        "evidence_span": "아빠 옷장에서 꺼낸 듯한 박시한 반팔 코디",
         "synthetic": true
       },
       {
@@ -63,8 +63,8 @@
     "confidence": 0.8
   },
   {
-    "trend_id": "bottom_wide_pants",
-    "name": "와이드(통 넉넉) 팬츠 실루엣",
+    "trend_id": "wide_pants_wide_legs",
+    "name": "통 넉넉한 와이드 팬츠(데님 포함)",
     "category": "bottom",
     "attributes": {
       "silhouette": {

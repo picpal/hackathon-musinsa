@@ -48,10 +48,10 @@ Synthesizer 표현 통합 · evidence 역추적 검증)이다. engagement 수치
 
 ```
 mock/categories.json   상의/하의 측정축 · 체형축 매핑 · 신축성 보정   ← 엔진 규칙의 원본
-mock/products.json     상품 7 (실측만 합성)
-mock/users.json        유저 424 (키·몸무게 실제 / 부위치수 합성)
-mock/reviews.json      리뷰 657
-mock/snaps.json        스냅 201 (CDN 이미지 HTTP 200 확인됨)
+mock/products.json     상품 12 (실측만 합성)
+mock/users.json        유저 1221 (키·몸무게 실제 / 부위치수 합성)
+mock/reviews.json      리뷰 1859
+mock/snaps.json        스냅 722 (CDN 이미지 HTTP 200 확인됨)
 mock/trend_sources.json  합성 콘텐츠 (Mock Collector 산출물, 전부 mock://)
 mock/trends.json         트렌드 프로필 + evidence   ← /trend-collector 스킬: Mock Collector → 분석 Agent
 ```
@@ -131,7 +131,7 @@ fit-recommend : size 생략 = 배지 모드 — 전 사이즈 rule 계산, LLM �
 홈 트렌드 나우 + 상세 트렌드핏 카드 · 시연은 **`/trend-collector` 스킬** 1회 실행.
 **엔진+두 API가 선행** — 시간 부족 시 하한선은 "사전 생성 trends.json + 표시 계층"(PRD §11.1).
 
-**만들지 않는다** (설계·발표로만): RAG/벡터DB(424명에 이득 0) · 로그인·서버DB ·
+**만들지 않는다** (설계·발표로만): RAG/벡터DB(1221명에 이득 0) · 로그인·서버DB ·
 오프라인 이벤트·포인트 지급 · B2B 리포트 · 측정 영상 촬영 ·
 **멀티채널 실시간 수집 · Musinsa Signal Agent · 트렌드 예측 모델**.
 
@@ -157,9 +157,9 @@ fit-recommend : size 생략 = 배지 모드 — 전 사이즈 rule 계산, LLM �
 ## 알려진 한계 (착각 방지)
 
 - **실측은 전부 합성.** 이 mock은 **정확도를 증명하지 않는다** — 메커니즘과 UX를 시연한다.
-- **424명 중 134명은 체형 근거가 전혀 없다** (설문 미응답 → 사전값만).
+- **1221명 중 234명은 체형 근거가 전혀 없다** (설문 미응답 → 사전값만).
   유사 체형 매칭이 키·몸무게 baseline을 **이 mock에서 이긴다고 주장할 수 없다.**
 - **리뷰로는 체형을 복원할 수 없다.** 리뷰가 주는 건 `(키, 몸무게, 5단계 평가)`뿐이다.
-- 리뷰 API는 **색상 변형 리뷰를 섞어 반환**한다 (657건 중 190건). `isColorVariant` 확인.
+- 리뷰 API는 **색상 변형 리뷰를 섞어 반환**한다 (1859건 중 1177건). `isColorVariant` 확인.
 - **트렌드 데모는 예측 정확도를 증명하지 않는다.** 콘텐츠까지 전부 합성(Mock Collector)이며
   표현 통합·상품 번역 **메커니즘**을 시연할 뿐이다. 수집 자동화·주기 실행은 확장 구조로만 말한다.

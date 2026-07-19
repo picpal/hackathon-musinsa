@@ -3,13 +3,25 @@ import { formatPrice, imageUrl } from "@/lib/data";
 import type { Product } from "@/lib/types";
 
 /** 무신사 데스크탑 상품 카드: 이미지(하트 오버레이) → 브랜드 → 상품명 2줄 → 할인율+가격. */
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({
+  product,
+  badge,
+}: {
+  product: Product;
+  /** 이미지 좌상단 칩. 내취향 섹션의 "내 사이즈 M" 같은 개인화 라벨용. */
+  badge?: string;
+}) {
   const { price } = product;
   const discounted = price.sale < price.normal;
 
   return (
     <Link href={`/product/${product.productId}`} className="group block">
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-ms-gray-100">
+        {badge && (
+          <span className="absolute left-2 top-2 z-10 rounded-[3px] bg-ms-black/85 px-[7px] py-[3px] text-[11px] font-bold text-white">
+            {badge}
+          </span>
+        )}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={imageUrl(product.thumbnail)}

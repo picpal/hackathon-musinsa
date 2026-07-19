@@ -46,6 +46,22 @@ def _inch_slacks():
     return out
 
 
+def _inch_denim(hip_off, thigh_coef, thigh_off, rise_base, length_base, hem_base, hem_step):
+    """인치 사이즈 데님. 핏(와이드/스트레이트)에 따라 엉덩이·허벅지·밑단 오프셋만 다르다."""
+    out = {}
+    for inch in [26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 42]:
+        waist_flat = inch * 2.54 / 2
+        out[str(inch)] = {
+            "waist": round(waist_flat, 1),
+            "hip": round(waist_flat + hip_off, 1),
+            "thigh": round(waist_flat * thigh_coef + thigh_off, 1),
+            "rise": round(rise_base + (inch - 30) * 0.3, 1),
+            "length": round(length_base + (inch - 30) * 0.5, 1),
+            "hem": round(hem_base + (inch - 30) * hem_step, 1),
+        }
+    return out
+
+
 PRODUCTS = {
     5937480: {  # 쿠어 · 백 사이드 블루 틴트 진스 — 세미와이드
         "category": "bottom",
@@ -101,6 +117,56 @@ PRODUCTS = {
             "2": {"shoulder": 50.0, "chest": 60.0, "sleeve": 31.0, "length": 72.0},
             "3": {"shoulder": 52.0, "chest": 62.0, "sleeve": 32.0, "length": 74.0},
         },
+    },
+    996498: {  # 무신사 스탠다드 · 베이식 크루 넥 티셔츠 — 레귤러
+        "category": "top",
+        "sizeSystem": "alpha",
+        "measurements": {
+            "S":    {"shoulder": 44.0, "chest": 49.0, "sleeve": 19.5, "length": 67.0},
+            "M":    {"shoulder": 46.0, "chest": 51.0, "sleeve": 20.5, "length": 69.0},
+            "L":    {"shoulder": 48.0, "chest": 53.0, "sleeve": 21.5, "length": 71.0},
+            "XL":   {"shoulder": 50.0, "chest": 55.0, "sleeve": 22.5, "length": 73.0},
+            "2XL":  {"shoulder": 52.0, "chest": 57.0, "sleeve": 23.5, "length": 75.0},
+            "3XL":  {"shoulder": 54.0, "chest": 59.0, "sleeve": 24.5, "length": 77.0},
+            # 옵션에 표기만 다른 같은 사이즈가 병존한다 (2XL/XXL, 3XL/XXXL)
+            "XXL":  {"shoulder": 52.0, "chest": 57.0, "sleeve": 23.5, "length": 75.0},
+            "XXXL": {"shoulder": 54.0, "chest": 59.0, "sleeve": 24.5, "length": 77.0},
+        },
+    },
+    2411265: {  # 무신사 스탠다드 · 쿨탠다드 릴렉스 핏 크루 넥 반팔 티셔츠 — 루즈
+        "category": "top",
+        "sizeSystem": "alpha",
+        "measurements": {
+            "S":   {"shoulder": 46.0, "chest": 52.0, "sleeve": 21.0, "length": 68.0},
+            "M":   {"shoulder": 48.0, "chest": 54.0, "sleeve": 22.0, "length": 70.0},
+            "L":   {"shoulder": 50.0, "chest": 56.0, "sleeve": 23.0, "length": 72.0},
+            "XL":  {"shoulder": 52.0, "chest": 58.0, "sleeve": 24.0, "length": 74.0},
+            "2XL": {"shoulder": 54.0, "chest": 60.0, "sleeve": 25.0, "length": 76.0},
+            "3XL": {"shoulder": 56.0, "chest": 62.0, "sleeve": 26.0, "length": 78.0},
+        },
+    },
+    1201036: {  # 무신사 스탠다드 · 릴렉스 핏 실키 셔츠 — 루즈, 긴소매, 신축성 있음
+        "category": "top",
+        "sizeSystem": "alpha",
+        "measurements": {
+            "S":   {"shoulder": 47.0, "chest": 54.0, "sleeve": 59.0, "length": 71.0},
+            "M":   {"shoulder": 48.5, "chest": 56.0, "sleeve": 60.0, "length": 73.0},
+            "L":   {"shoulder": 50.0, "chest": 58.0, "sleeve": 61.0, "length": 75.0},
+            "XL":  {"shoulder": 51.5, "chest": 60.0, "sleeve": 62.0, "length": 77.0},
+            # 옵션에 XXL·2XL 표기가 병존한다 — 같은 실측
+            "XXL": {"shoulder": 53.0, "chest": 62.0, "sleeve": 63.0, "length": 79.0},
+            "2XL": {"shoulder": 53.0, "chest": 62.0, "sleeve": 63.0, "length": 79.0},
+        },
+    },
+    1666442: {  # 무신사 스탠다드 · 와이드 데님 팬츠 — 오버사이즈 와이드
+        "category": "bottom",
+        "sizeSystem": "inch",
+        "measurements": _inch_denim(13.0, 0.86, 4.5, 30.5, 100.0, 23.0, 0.3),
+    },
+    2028327: {  # 무신사 스탠다드 · 스트레이트 데님 팬츠 — 레귤러 스트레이트
+        "category": "bottom",
+        "sizeSystem": "inch",
+        "measurements": _inch_denim(10.5, 0.82, 4.0, 29.5, 100.0, 20.5, 0.25),
     },
     4742101: {  # 러프사이드 · Easy Para Pants — 여유로운 실루엣, 허리 밴딩
         "category": "bottom",
@@ -214,6 +280,11 @@ def fetch_reviews(goods_no):
             break
         page += 1
     variants = {r["goods"]["goodsNo"] for r in out} - {goods_no}
+    # 멀티팩 색상 변형의 옵션은 "01.블랙/화이트 · L" 꼴이다 — 마지막 세그먼트가 사이즈.
+    for r in out:
+        opt = r.get("goodsOption") or ""
+        if " · " in opt:
+            r["goodsOption"] = opt.rsplit(" · ", 1)[1].strip()
     return out, total, variants
 
 
@@ -317,7 +388,12 @@ def derive_axis(uid, axis, prod_circ, verdict, pref, prior_val, weight):
     base += {"slim": 1.5, "regular": 0.0, "wide": -2.5}.get(pref, 0.0)
     derived = prod_circ + base + jitter(uid + axis, -1.2, 1.2)
     # 사전값이 현실성을, 역산이 개인 편차를 담당한다.
-    return round(weight * derived + (1 - weight) * prior_val, 1)
+    blended = weight * derived + (1 - weight) * prior_val
+    # 사전값에서 ±7.5cm 넘게 이탈하면 판정 신호를 신뢰 한계까지만 반영한다.
+    # (100kg 리뷰어가 33인치 데님을 "정사이즈"라 답하는 건 체형이 아니라
+    #  스타일링·응답 성향 — 그대로 역산하면 해부학적 현실성이 깨진다.)
+    blended = max(prior_val - 7.5, min(prior_val + 7.5, blended))
+    return round(blended, 1)
 
 
 def synth_body(uid, height, weight, sex, evidence):
